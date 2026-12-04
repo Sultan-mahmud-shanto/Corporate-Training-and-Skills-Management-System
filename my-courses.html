@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses - SkillElevate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between flex-shrink-0">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg text-gray-900 block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-gray-500 block">Employee Portal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="employee-portal.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="my-courses.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span>My Courses</span>
+                </a>
+                <a href="achievements.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    <span>Achievements</span>
+                </a>
+                <a href="chat.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                    <span>Chat</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-gray-100">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-gray-600 bg-white border border-gray-200 hover:bg-gray-50 px-4 py-2.5 rounded-lg font-medium transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-10">
+        <!-- Header -->
+        <header class="mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">My Courses</h1>
+            <p class="text-gray-500">Continue your learning journey and track your progress</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-center h-28">
+                <p class="text-sm font-medium text-gray-500 mb-2">Total Courses</p>
+                <p class="text-4xl font-bold text-gray-900" id="stat-total">-</p>
+            </div>
+            <div class="bg-blue-50 rounded-2xl border border-blue-100 p-6 flex flex-col justify-center h-28">
+                <p class="text-sm font-medium text-blue-600 mb-2">In Progress</p>
+                <p class="text-4xl font-bold text-blue-600" id="stat-progress">-</p>
+            </div>
+            <div class="bg-green-50 rounded-2xl border border-green-100 p-6 flex flex-col justify-center h-28">
+                <p class="text-sm font-medium text-green-600 mb-2">Completed</p>
+                <p class="text-4xl font-bold text-green-600" id="stat-completed">-</p>
+            </div>
+            <div class="bg-red-50 rounded-2xl border border-red-100 p-6 flex flex-col justify-center h-28">
+                <p class="text-sm font-medium text-red-600 mb-2">Overdue</p>
+                <p class="text-4xl font-bold text-red-600" id="stat-overdue">-</p>
+            </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-10 flex flex-col md:flex-row items-start md:items-center justify-between">
+            <div class="flex items-center space-x-2 text-gray-700 font-semibold mb-4 md:mb-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                <span>Filter:</span>
+            </div>
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button onclick="setFilter('all', this)" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition filter-btn">All Courses</button>
+                <button onclick="setFilter('in_progress', this)" class="bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 px-5 py-2.5 rounded-xl text-sm font-medium transition shadow-sm filter-btn">In Progress</button>
+                <button onclick="setFilter('completed', this)" class="bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 px-5 py-2.5 rounded-xl text-sm font-medium transition shadow-sm filter-btn">Completed</button>
+                <button onclick="setFilter('overdue', this)" class="bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 px-5 py-2.5 rounded-xl text-sm font-medium transition shadow-sm filter-btn">Overdue</button>
+            </div>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="courses-grid">
+            <div class="col-span-full text-center py-10 text-gray-500">Loading courses...</div>
+        </div>
+    </main>
+
+</body>
+<script>
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchCourses(currentFilter);
+    });
+
+    function setFilter(filter, btn) {
+        currentFilter = filter;
+        
+        // Update button styles
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(b => {
+            b.className = 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 px-5 py-2.5 rounded-xl text-sm font-medium transition shadow-sm filter-btn';
+        });
+        
+        btn.className = 'bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition filter-btn';
+        
+        fetchCourses(filter);
+    }
+
+    async function fetchCourses(filter) {
+        try {
+            const response = await fetch(`backend/api/employee/courses.php?filter=${filter}`);
+            if (!response.ok) {
+                if (response.status === 401) {
+                    window.location.href = 'index.html';
+                }
+                throw new Error('Failed to fetch courses');
+            }
+            
+            const result = await response.json();
+            if (result.status === 'success') {
+                const data = result.data;
+                
+                // Update stats
+                document.getElementById('stat-total').textContent = data.stats.total;
+                document.getElementById('stat-progress').textContent = data.stats.in_progress;
+                document.getElementById('stat-completed').textContent = data.stats.completed;
+                document.getElementById('stat-overdue').textContent = data.stats.overdue;
+                
+                // Render courses
+                const grid = document.getElementById('courses-grid');
+                grid.innerHTML = '';
+                
+                if (data.courses.length === 0) {
+                    grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500">No courses found for this filter.</div>`;
+                    return;
+                }
+                
+                data.courses.forEach(course => {
+                    let statusBadgeClass = 'bg-blue-600';
+                    let statusIcon = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>';
+                    let buttonClass = 'bg-blue-600 hover:bg-blue-700';
+                    let buttonText = 'Continue Module';
+                    let statusText = course.enrollment_status.replace('_', ' ');
+                    
+                    if (course.is_overdue) {
+                        statusBadgeClass = 'bg-red-600';
+                        statusIcon = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>';
+                        buttonClass = 'bg-red-600 hover:bg-red-700';
+                        statusText = 'Overdue';
+                    } else if (course.enrollment_status === 'completed') {
+                        statusBadgeClass = 'bg-green-600';
+                        statusIcon = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>';
+                        buttonClass = 'bg-teal-600 hover:bg-teal-700';
+                        buttonText = 'Revisit Content';
+                    }
+                    
+                    const html = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col hover:shadow-md transition">
+                        <div class="relative h-48">
+                            <div class="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400">
+                                <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div class="absolute top-4 right-4 ${statusBadgeClass} text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center shadow-sm capitalize">
+                                <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">${statusIcon}</svg>
+                                ${statusText}
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="font-bold text-gray-900 text-lg mb-2">${course.title}</h3>
+                            <p class="text-sm text-gray-500 mb-6 flex-1 leading-relaxed">${course.description}</p>
+                            
+                            <div class="mb-5">
+                                <div class="flex justify-between text-xs font-medium text-gray-600 mb-2">
+                                    <span>Progress</span>
+                                    <span class="text-blue-700">${course.progress}% Complete</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="${statusBadgeClass.replace('600', '900')} h-2 rounded-full" style="width: ${course.progress}%"></div>
+                                </div>
+                            </div>
+                            
+                            <a href="employee-course-view.html?id=${course.id}" class="w-full ${buttonClass} text-white font-semibold py-2.5 rounded-xl transition text-sm flex items-center justify-center shadow-sm">
+                                ${buttonText} <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>`;
+                    grid.insertAdjacentHTML('beforeend', html);
+                });
+            }
+        } catch (e) {
+            console.error('Error:', e);
+        }
+    }
+</script>
+</html>

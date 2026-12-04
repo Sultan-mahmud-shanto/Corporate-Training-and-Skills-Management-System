@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - HR Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-white flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between flex-shrink-0 z-10 shadow-xl">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-slate-800">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-slate-400 block">HR Manager Portal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="hr-dashboard.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="hr-employees.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span>My Employees</span>
+                </a>
+                <a href="hr-analytics.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <span>Analytics</span>
+                </a>
+                <a href="hr-messages.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                    <span>Messages</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-slate-800">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-white bg-blue-700 hover:bg-blue-600 px-4 py-3 rounded-lg font-bold transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Inbox List Sidebar -->
+    <div class="w-96 border-r border-gray-200 bg-white flex flex-col flex-shrink-0 z-0">
+        
+        <!-- Header -->
+        <div class="p-6 pb-4">
+            <h2 class="text-xl font-bold text-gray-900">Messages</h2>
+        </div>
+
+        <!-- Search -->
+        <div class="px-6 pb-4">
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <input type="text" class="block w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Search conversations...">
+            </div>
+        </div>
+
+        <!-- Role Tabs -->
+        <div class="px-6 pb-4 border-b border-gray-100">
+            <div class="bg-gray-100 p-1 rounded-xl flex items-center">
+                <button class="flex-1 bg-white shadow-sm text-gray-900 text-sm font-bold py-1.5 rounded-lg transition">
+                    Employees
+                </button>
+                <button class="flex-1 text-gray-500 hover:text-gray-900 text-sm font-medium py-1.5 rounded-lg transition">
+                    Trainers
+                </button>
+            </div>
+        </div>
+
+        <!-- Conversation List -->
+        <div class="flex-1 overflow-y-auto">
+            
+            <!-- Sarah Johnson -->
+            <div class="p-6 border-b border-gray-50 hover:bg-gray-50 cursor-pointer transition flex space-x-4 items-start">
+                <div class="relative flex-shrink-0 mt-1">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah&backgroundColor=e2e8f0" alt="Avatar" class="w-11 h-11 rounded-full border border-gray-200 bg-gray-100">
+                    <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-sm font-bold text-gray-900 truncate">Sarah Johnson</h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-gray-400">10 min ago</span>
+                            <span class="bg-blue-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">2</span>
+                        </div>
+                    </div>
+                    <span class="border border-gray-200 text-gray-600 text-[10px] font-medium px-2 py-0.5 rounded-md mb-2 inline-block">Marketing Manager</span>
+                    <p class="text-sm text-gray-600 truncate font-medium">Thank you for the training assignment!</p>
+                </div>
+            </div>
+
+            <!-- Michael Chen -->
+            <div class="p-6 border-b border-gray-50 hover:bg-gray-50 cursor-pointer transition flex space-x-4 items-start">
+                <div class="relative flex-shrink-0 mt-1">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Michael&backgroundColor=e2e8f0&skinColor=614335" alt="Avatar" class="w-11 h-11 rounded-full border border-gray-200 bg-gray-100">
+                    <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-sm font-bold text-gray-900 truncate">Michael Chen</h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-gray-400">1 hour ago</span>
+                        </div>
+                    </div>
+                    <span class="border border-gray-200 text-gray-600 text-[10px] font-medium px-2 py-0.5 rounded-md mb-2 inline-block">Senior Engineer</span>
+                    <p class="text-sm text-gray-500 truncate">Can we schedule a review meeting?</p>
+                </div>
+            </div>
+
+            <!-- Emily Rodriguez -->
+            <div class="p-6 border-b border-gray-50 hover:bg-gray-50 cursor-pointer transition flex space-x-4 items-start">
+                <div class="relative flex-shrink-0 mt-1">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Emily&backgroundColor=e2e8f0&skinColor=d08b5b" alt="Avatar" class="w-11 h-11 rounded-full border border-gray-200 bg-gray-100">
+                    <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-gray-300 border-2 border-white rounded-full"></div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-1">
+                        <h3 class="text-sm font-bold text-gray-900 truncate">Emily Rodriguez</h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-gray-400">3 hours ago</span>
+                            <span class="bg-blue-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">1</span>
+                        </div>
+                    </div>
+                    <span class="border border-gray-200 text-gray-600 text-[10px] font-medium px-2 py-0.5 rounded-md mb-2 inline-block">Sales Executive</span>
+                    <p class="text-sm text-gray-600 truncate font-medium">I completed the communication module</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Empty State Main View -->
+    <main class="flex-1 bg-white flex flex-col items-center justify-center p-10 relative">
+        <!-- Subtle background pattern/color could go here, but screenshot shows pure white -->
+        
+        <div class="flex flex-col items-center max-w-md text-center">
+            <!-- Large empty state icon -->
+            <div class="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mb-6">
+                <svg class="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                </svg>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">No Conversation Selected</h2>
+            <p class="text-gray-500 font-medium">Select a contact from the list to start messaging</p>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Statistics - Admin Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#0f172a] text-white flex flex-col justify-between flex-shrink-0 z-10 shadow-xl">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-slate-800">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-slate-400 block">Admin Control Panel</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="admin-dashboard.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-users.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span>User Management</span>
+                </a>
+                <a href="admin-modules.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    <span>Module Management</span>
+                </a>
+                <a href="admin-reports.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-settings.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-slate-800">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-white bg-blue-700 hover:bg-blue-600 px-4 py-3 rounded-lg font-bold transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-10 bg-gray-50">
+        
+        <!-- Header -->
+        <header class="mb-8 flex justify-between items-end">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Reports & Statistics</h1>
+                <p class="text-gray-500">Comprehensive analytics and system performance insights</p>
+            </div>
+            <button class="bg-[#2563eb] text-white hover:bg-blue-700 px-5 py-2.5 rounded-lg text-sm font-bold flex items-center transition shadow-sm">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Generate Report (PDF)
+            </button>
+        </header>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <!-- Users Card -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm relative">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-green-600 font-bold text-sm flex items-center justify-end">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            +12.5%
+                        </span>
+                        <span class="text-xs text-gray-400">vs last month</span>
+                    </div>
+                </div>
+                <p class="text-sm font-medium text-gray-500 mb-1">Total Registered Users</p>
+                <p class="text-3xl font-extrabold text-gray-900">1,247</p>
+            </div>
+
+            <!-- Active Modules Card -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm relative">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 bg-teal-600 text-white rounded-xl flex items-center justify-center shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-green-600 font-bold text-sm flex items-center justify-end">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            +5
+                        </span>
+                        <span class="text-xs text-gray-400">new this month</span>
+                    </div>
+                </div>
+                <p class="text-sm font-medium text-gray-500 mb-1">Active Modules</p>
+                <p class="text-3xl font-extrabold text-gray-900">56</p>
+            </div>
+
+            <!-- Completion Rate Card -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm relative">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="w-12 h-12 bg-green-600 text-white rounded-xl flex items-center justify-center shadow-sm">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-green-600 font-bold text-sm flex items-center justify-end">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            +3.2%
+                        </span>
+                        <span class="text-xs text-gray-400">vs last month</span>
+                    </div>
+                </div>
+                <p class="text-sm font-medium text-gray-500 mb-1">System-Wide Completion Rate</p>
+                <p class="text-3xl font-extrabold text-gray-900">78.4%</p>
+            </div>
+
+        </div>
+
+        <!-- Line Chart: Platform Engagement -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 mb-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-1">Platform Engagement Over 30 Days</h2>
+            <p class="text-sm text-gray-500 mb-8">Active users, total logins, and course starts</p>
+
+            <div class="h-64 w-full relative pl-10 pr-4 pb-6">
+                <!-- Y-Axis -->
+                <div class="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-xs text-gray-400 text-right w-8">
+                    <span>2400</span>
+                    <span>1800</span>
+                    <span>1200</span>
+                    <span>600</span>
+                    <span>0</span>
+                </div>
+
+                <!-- Chart Area -->
+                <div class="w-full h-full relative">
+                    <!-- Grid Lines -->
+                    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+                        <path d="M0 0 H100 M0 25 H100 M0 50 H100 M0 75 H100 M0 100 H100" stroke="#f3f4f6" stroke-dasharray="2" stroke-width="0.5" fill="none"></path>
+                    </svg>
+
+                    <!-- SVG Lines (Simulating data) -->
+                    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1000 100">
+                        <!-- Blue Line (Active Users) -->
+                        <path d="M0 80 Q 200 75 400 70 T 800 65 L 1000 62" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.3"></path>
+                        
+                        <!-- Teal Line (Total Logins) -->
+                        <path d="M0 60 Q 200 55 400 45 T 800 35 L 1000 30" stroke="#0d9488" stroke-width="2" fill="none" opacity="0.3"></path>
+                        
+                        <!-- Green Line (Courses Started - Most prominent in screenshot) -->
+                        <path d="M0 70 Q 200 65 400 55 T 800 45 L 1000 40" stroke="#16a34a" stroke-width="2.5" fill="none"></path>
+                        
+                        <!-- Plot points for the Green line -->
+                        <circle cx="0" cy="70" r="4" fill="#16a34a"></circle>
+                        <circle cx="100" cy="67.5" r="4" fill="#16a34a"></circle>
+                        <circle cx="200" cy="65" r="4" fill="#16a34a"></circle>
+                        <circle cx="300" cy="60" r="4" fill="#16a34a"></circle>
+                        <circle cx="400" cy="55" r="4" fill="#16a34a"></circle>
+                        <circle cx="500" cy="52" r="4" fill="#16a34a"></circle>
+                        <circle cx="600" cy="50" r="4" fill="#16a34a"></circle>
+                        <circle cx="700" cy="47.5" r="4" fill="#16a34a"></circle>
+                        <circle cx="800" cy="45" r="4" fill="#16a34a"></circle>
+                        <circle cx="900" cy="42" r="4" fill="#16a34a"></circle>
+                        <circle cx="1000" cy="40" r="4" fill="#16a34a"></circle>
+                    </svg>
+                </div>
+
+                <!-- X-Axis -->
+                <div class="absolute bottom-0 left-10 right-4 flex justify-between text-xs text-gray-400 mt-2 border-t border-gray-200 pt-2">
+                    <span>Mar 3</span>
+                    <span>Mar 6</span>
+                    <span>Mar 9</span>
+                    <span>Mar 12</span>
+                    <span>Mar 15</span>
+                    <span>Mar 18</span>
+                    <span>Mar 21</span>
+                    <span>Mar 24</span>
+                    <span>Mar 27</span>
+                    <span>Mar 30</span>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex justify-center space-x-6 mt-6 pt-4">
+                <div class="flex items-center text-sm font-medium text-gray-600">
+                    <div class="w-3 h-3 rounded-full bg-blue-700 mr-2"></div>
+                    Active Users
+                </div>
+                <div class="flex items-center text-sm font-medium text-gray-600">
+                    <div class="w-3 h-3 rounded-full bg-teal-600 mr-2"></div>
+                    Total Logins
+                </div>
+                <div class="flex items-center text-sm font-medium text-green-600">
+                    <div class="w-3 h-3 rounded-full bg-green-600 mr-2"></div>
+                    Courses Started
+                </div>
+            </div>
+        </div>
+
+        <!-- Horizontal Bar Chart: Courses Completed by Category -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 mb-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-1">Courses Completed by Category</h2>
+            <p class="text-sm text-gray-500 mb-8">Completion progress across all training categories</p>
+
+            <div class="h-64 w-full relative pl-24 pr-4 pb-6">
+                
+                <!-- Y-Axis Labels -->
+                <div class="absolute left-0 top-0 bottom-6 flex flex-col justify-around text-xs font-medium text-gray-500 text-right w-22 border-r border-gray-200 pr-2">
+                    <span>Technical Skills</span>
+                    <span>Soft Skills</span>
+                    <span>Leadership</span>
+                    <span>Onboarding</span>
+                    <span>Compliance</span>
+                </div>
+
+                <!-- Chart Area -->
+                <div class="w-full h-full relative ml-2">
+                    <!-- Vertical Grid Lines (X-Axis intervals) -->
+                    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+                        <path d="M0 0 V100 M25 0 V100 M50 0 V100 M75 0 V100 M100 0 V100" stroke="#f3f4f6" stroke-dasharray="2" stroke-width="0.5" fill="none"></path>
+                    </svg>
+
+                    <!-- Horizontal Bars -->
+                    <div class="absolute inset-0 flex flex-col justify-around py-2">
+                        <!-- Technical Skills Bar -->
+                        <div class="w-full flex items-center">
+                            <div class="bg-teal-600 h-6 rounded-r-md transition-all duration-500" style="width: 75%;"></div>
+                        </div>
+                        <!-- Soft Skills Bar -->
+                        <div class="w-full flex items-center">
+                            <div class="bg-teal-600 h-6 rounded-r-md transition-all duration-500" style="width: 60%;"></div>
+                        </div>
+                        <!-- Leadership Bar -->
+                        <div class="w-full flex items-center">
+                            <div class="bg-teal-600 h-6 rounded-r-md transition-all duration-500" style="width: 35%;"></div>
+                        </div>
+                        <!-- Onboarding Bar -->
+                        <div class="w-full flex items-center">
+                            <div class="bg-teal-600 h-6 rounded-r-md transition-all duration-500" style="width: 25%;"></div>
+                        </div>
+                        <!-- Compliance Bar -->
+                        <div class="w-full flex items-center">
+                            <div class="bg-teal-600 h-6 rounded-r-md transition-all duration-500" style="width: 18%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- X-Axis Labels -->
+                <div class="absolute bottom-0 left-24 right-4 flex justify-between text-xs text-gray-400 mt-2 pt-1 border-t border-gray-200 ml-2">
+                    <span>0</span>
+                    <span>200</span>
+                    <span>400</span>
+                    <span>600</span>
+                    <span>800</span>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex justify-center space-x-6 mt-6">
+                <div class="flex items-center text-sm font-medium text-blue-700">
+                    <div class="w-3 h-3 bg-blue-700 mr-2 rounded-sm"></div>
+                    Completed
+                </div>
+                <div class="flex items-center text-sm font-medium text-teal-600">
+                    <div class="w-3 h-3 bg-teal-600 mr-2 rounded-sm"></div>
+                    Total Enrolled
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <!-- Avg Time to Complete -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 flex items-center space-x-5 hover:shadow-md transition">
+                <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-500 mb-1">Average Time to Complete</p>
+                    <p class="text-2xl font-extrabold text-gray-900">4.2 weeks</p>
+                </div>
+            </div>
+
+            <!-- Satisfaction Score -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 flex items-center space-x-5 hover:shadow-md transition">
+                <div class="w-14 h-14 bg-orange-100 text-orange-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-gray-500 mb-1">Course Satisfaction Score</p>
+                    <p class="text-2xl font-extrabold text-gray-900">4.7<span class="text-gray-400 text-lg">/5.0</span></p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

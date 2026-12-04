@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SkillElevate – Trainer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Cabinet Grotesk', 'sans-serif'],
+          body: ['Instrument Sans', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50:  '#fff8f0',
+            100: '#ffecd6',
+            200: '#ffd4a8',
+            300: '#ffb470',
+            400: '#ff8c38',
+            500: '#ff6b00',
+            600: '#e85c00',
+            700: '#c44a00',
+            800: '#9e3c00',
+            900: '#7a2e00',
+          },
+          slate: {
+            50:  '#f8f9fc',
+            100: '#f1f3f8',
+            200: '#e4e8f0',
+            300: '#cdd3e0',
+            400: '#9aa3b8',
+            500: '#6b7690',
+            600: '#4d5870',
+            700: '#374058',
+            800: '#232c42',
+            900: '#141a2e',
+            950: '#0a0e1a',
+          },
+          emerald: {
+            50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0',
+            400: '#34d399', 500: '#10b981', 600: '#059669',
+          },
+          rose:   { 50: '#fff1f2', 100: '#ffe4e6', 400: '#fb7185', 500: '#f43f5e' },
+          amber:  { 50: '#fffbeb', 100: '#fef3c7', 400: '#fbbf24', 500: '#f59e0b' },
+          sky:    { 50: '#f0f9ff', 100: '#e0f2fe', 400: '#38bdf8', 500: '#0ea5e9' },
+          violet: { 50: '#f5f3ff', 100: '#ede9fe', 400: '#a78bfa', 500: '#8b5cf6' },
+        },
+        boxShadow: {
+          'card': '0 1px 3px rgba(20,26,46,0.06), 0 4px 16px rgba(20,26,46,0.05)',
+          'card-hover': '0 4px 12px rgba(20,26,46,0.10), 0 12px 32px rgba(20,26,46,0.08)',
+          'glow': '0 0 0 3px rgba(255,107,0,0.15)',
+        },
+        animation: {
+          'slide-in': 'slideIn 0.3s cubic-bezier(0.16,1,0.3,1)',
+          'fade-up': 'fadeUp 0.4s cubic-bezier(0.16,1,0.3,1)',
+          'pulse-dot': 'pulseDot 2s ease-in-out infinite',
+        },
+        keyframes: {
+          slideIn: { from: { opacity:'0', transform:'translateX(-12px)' }, to: { opacity:'1', transform:'translateX(0)' } },
+          fadeUp:  { from: { opacity:'0', transform:'translateY(10px)' }, to: { opacity:'1', transform:'translateY(0)' } },
+          pulseDot:{ '0%,100%': { opacity:'1' }, '50%': { opacity:'0.4' } },
+        },
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Instrument Sans', sans-serif; }
+  .font-display { font-family: 'Cabinet Grotesk', sans-serif; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .sidebar-grad { background: linear-gradient(160deg, #0a0e1a 0%, #141a2e 60%, #1a1030 100%); }
+  .orange-grad { background: linear-gradient(135deg, #ff6b00 0%, #ff8c38 100%); }
+  .card-glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(8px); }
+  .noise-bg { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); }
+  /* progress bar animation */
+  .prog-anim { width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cdd3e0; border-radius: 99px; }
+  /* upload zone hover */
+  .upload-zone:hover { border-color: #ff6b00 !important; background: #fff8f0 !important; }
+  /* chat bubble */
+  .bubble-sent { background: linear-gradient(135deg, #141a2e, #232c42); color: #fff; border-bottom-right-radius: 4px !important; }
+  .bubble-recv { background: #fff; border-bottom-left-radius: 4px !important; }
+  .file-chip { background: rgba(255,107,0,0.08); border: 1px solid rgba(255,107,0,0.2); border-radius: 8px; padding: 6px 10px; font-size: 12px; display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .file-chip-sent { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); }
+  /* module card banner */
+  .banner-leadership { background: linear-gradient(135deg,#1e3a8a 0%,#3b82f6 60%,#93c5fd 100%); }
+  .banner-communication { background: linear-gradient(135deg,#0f766e 0%,#14b8a6 60%,#5eead4 100%); }
+  .banner-pm { background: linear-gradient(135deg,#4c1d95 0%,#8b5cf6 60%,#c4b5fd 100%); }
+  .banner-draft { background: linear-gradient(135deg,#334155 0%,#64748b 100%); }
+  /* table row hover */
+  .st-row:hover td { background: #f8f9fc !important; }
+  /* tooltip */
+  .tooltip { position: relative; }
+  .tooltip:hover::after { content: attr(data-tip); position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); background: #141a2e; color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; z-index: 50; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-900 flex min-h-screen noise-bg">
+
+<!-- ══════════════════ SIDEBAR ══════════════════ -->
+<aside class="sidebar-grad w-56 min-w-[224px] flex flex-col px-4 py-7 sticky top-0 h-screen overflow-y-auto z-30">
+  <!-- Brand -->
+  <div class="mb-2">
+    <div class="font-display text-xl font-black tracking-tight" style="color:#ff6b00">SkillElevate</div>
+    <div class="text-[10px] font-semibold text-slate-500 tracking-widest uppercase mt-0.5">Trainer Portal</div>
+  </div>
+  <div class="border-t border-white/5 my-3"></div>
+
+  <!-- Nav -->
+  <p class="text-[9px] font-bold text-slate-600 tracking-[1.2px] uppercase px-2 mb-2">Menu</p>
+  <nav class="flex flex-col gap-0.5">
+    <button data-view="dashboard" onclick="go('dashboard')" class="nav-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 text-[13px] font-medium transition-all duration-150 hover:bg-white/5 hover:text-white w-full text-left active-nav">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      Dashboard
+    </button>
+    <button data-view="students" onclick="go('students')" class="nav-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 text-[13px] font-medium transition-all duration-150 hover:bg-white/5 hover:text-white w-full text-left">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      My Students
+    </button>
+    <button data-view="modules" onclick="go('modules')" class="nav-btn flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 text-[13px] font-medium transition-all duration-150 hover:bg-white/5 hover:text-white w-full text-left">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Modules
+    </button>
+    <button data-view="messages" onclick="go('messages')" class="nav-btn relative flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-slate-400 text-[13px] font-medium transition-all duration-150 hover:bg-white/5 hover:text-white w-full text-left">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Messages
+      <span class="absolute right-2.5 bg-rose-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+    </button>
+  </nav>
+
+  <div class="mt-auto pt-4 border-t border-white/5">
+    <div class="flex items-center gap-2.5 bg-white/5 rounded-xl px-3 py-2.5">
+      <div class="w-8 h-8 rounded-full orange-grad flex items-center justify-center font-display text-xs font-black text-white shrink-0">DR</div>
+      <div>
+        <div class="text-white text-[12.5px] font-semibold leading-none">Dr. R. Williams</div>
+        <div class="text-slate-500 text-[10.5px] mt-0.5">Leadership Trainer</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<main class="flex-1 overflow-y-auto px-10 py-9 pb-16">
+
+<!-- ════════ DASHBOARD ════════ -->
+<div class="view active animate-fade-up" id="view-dashboard">
+  <div class="mb-7">
+    <h1 class="font-display text-[28px] font-black tracking-tight text-slate-900">Trainer Dashboard</h1>
+    <p class="text-slate-500 text-[13.5px] mt-1">Manage your courses, evaluate assignments, and track student progress</p>
+  </div>
+
+  <!-- KPI row -->
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <!-- Total Students -->
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between group hover:shadow-card-hover transition-shadow duration-200">
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Total Students</p>
+        <p class="font-display text-[32px] font-black text-slate-900 leading-none">127</p>
+      </div>
+      <div class="w-11 h-11 bg-sky-50 rounded-xl flex items-center justify-center text-sky-500 group-hover:scale-110 transition-transform">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+    </div>
+    <!-- Active Modules -->
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between group hover:shadow-card-hover transition-shadow duration-200">
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Active Modules</p>
+        <p class="font-display text-[32px] font-black text-emerald-500 leading-none">8</p>
+      </div>
+      <div class="w-11 h-11 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-500 group-hover:scale-110 transition-transform">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+    </div>
+    <!-- Pending Reviews -->
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between group hover:shadow-card-hover transition-shadow duration-200">
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Pending Reviews</p>
+        <p class="font-display text-[32px] font-black text-brand-500 leading-none">12</p>
+      </div>
+      <div class="w-11 h-11 bg-brand-50 rounded-xl flex items-center justify-center text-brand-500 group-hover:scale-110 transition-transform">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+    </div>
+    <!-- Avg Completion -->
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between group hover:shadow-card-hover transition-shadow duration-200">
+      <div>
+        <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Avg. Completion</p>
+        <p class="font-display text-[32px] font-black text-violet-500 leading-none">73%</p>
+      </div>
+      <div class="w-11 h-11 bg-violet-50 rounded-xl flex items-center justify-center text-violet-500 group-hover:scale-110 transition-transform">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-[1fr_300px] gap-5">
+    <div class="flex flex-col gap-5">
+
+      <!-- Create Module card -->
+      <div class="bg-white rounded-2xl shadow-card p-6">
+        <div class="flex items-start justify-between mb-5">
+          <div>
+            <h2 class="font-display text-[15px] font-bold text-slate-900">Create New Training Module</h2>
+            <p class="text-slate-400 text-[12.5px] mt-1">Upload course materials, videos, and documents</p>
+          </div>
+          <button onclick="toggleCreateDB()" class="orange-grad text-white text-[12.5px] font-semibold px-4 py-2 rounded-xl hover:opacity-90 transition-opacity flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Create New Module
+          </button>
+        </div>
+        <div id="create-db" class="hidden">
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="upload-zone border-2 border-dashed border-slate-200 rounded-xl p-5 text-center cursor-pointer transition-all">
+              <div class="text-3xl mb-2">🎬</div>
+              <div class="font-display font-bold text-[13px] text-slate-700">Video Content</div>
+              <div class="text-[11.5px] text-slate-400 mt-1">Upload MP4, MOV, AVI</div>
+            </div>
+            <div class="upload-zone border-2 border-dashed border-slate-200 rounded-xl p-5 text-center cursor-pointer transition-all">
+              <div class="text-3xl mb-2">📄</div>
+              <div class="font-display font-bold text-[13px] text-slate-700">Documents</div>
+              <div class="text-[11.5px] text-slate-400 mt-1">Upload PDF, DOCX, PPT</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <input class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-[13px] outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-50 transition-all" placeholder="Module title…"/>
+          </div>
+          <div class="flex gap-2.5">
+            <button class="orange-grad text-white font-semibold text-[12.5px] px-4 py-2 rounded-xl hover:opacity-90">Publish Module</button>
+            <button class="border border-slate-200 text-slate-600 font-semibold text-[12.5px] px-4 py-2 rounded-xl hover:bg-slate-50">Save Draft</button>
+            <button onclick="toggleCreateDB()" class="border border-slate-200 text-slate-400 font-semibold text-[12.5px] px-4 py-2 rounded-xl hover:bg-slate-50">Cancel</button>
+          </div>
+        </div>
+        <div id="create-db-placeholder" class="flex items-center justify-center py-4">
+          <button onclick="toggleCreateDB()" class="text-brand-500 font-semibold text-[13px] flex items-center gap-1.5 hover:opacity-70 transition-opacity">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Click to expand form
+          </button>
+        </div>
+      </div>
+
+      <!-- Assigned employees -->
+      <div class="bg-white rounded-2xl shadow-card p-6">
+        <h2 class="font-display font-bold text-[15px] text-slate-900 mb-1">Assigned Employees</h2>
+        <p class="text-slate-400 text-[12px] mb-4">Students currently under your guidance</p>
+        <div class="divide-y divide-slate-100">
+          <div class="flex items-center gap-3 py-3">
+            <div class="w-9 h-9 rounded-full bg-sky-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">SJ</div>
+            <div class="flex-1"><div class="font-semibold text-[13px]">Sarah Johnson</div><div class="text-[11.5px] text-slate-400">Advanced Leadership Strategies</div></div>
+            <span class="bg-emerald-50 text-emerald-600 text-[10.5px] font-bold px-2.5 py-1 rounded-full">active</span>
+          </div>
+          <div class="flex items-center gap-3 py-3">
+            <div class="w-9 h-9 rounded-full bg-teal-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">MC</div>
+            <div class="flex-1"><div class="font-semibold text-[13px]">Michael Chen</div><div class="text-[11.5px] text-slate-400">Effective Communication Skills</div></div>
+            <span class="bg-amber-50 text-amber-600 text-[10.5px] font-bold px-2.5 py-1 rounded-full">attention</span>
+          </div>
+          <div class="flex items-center gap-3 py-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">ER</div>
+            <div class="flex-1"><div class="font-semibold text-[13px]">Emily Rodriguez</div><div class="text-[11.5px] text-slate-400">Project Management Fundamentals</div></div>
+            <span class="bg-emerald-50 text-emerald-600 text-[10.5px] font-bold px-2.5 py-1 rounded-full">active</span>
+          </div>
+          <div class="flex items-center gap-3 py-3">
+            <div class="w-9 h-9 rounded-full bg-brand-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">DK</div>
+            <div class="flex-1"><div class="font-semibold text-[13px]">David Kim</div><div class="text-[11.5px] text-slate-400">Data Analytics for Business</div></div>
+            <span class="bg-amber-50 text-amber-600 text-[10.5px] font-bold px-2.5 py-1 rounded-full">attention</span>
+          </div>
+          <div class="flex items-center gap-3 py-3">
+            <div class="w-9 h-9 rounded-full bg-violet-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">JT</div>
+            <div class="flex-1"><div class="font-semibold text-[13px]">Jessica Taylor</div><div class="text-[11.5px] text-slate-400">Advanced Leadership Strategies</div></div>
+            <span class="bg-emerald-50 text-emerald-600 text-[10.5px] font-bold px-2.5 py-1 rounded-full">active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="flex flex-col gap-4">
+      <!-- Pending reviews -->
+      <div class="bg-white rounded-2xl shadow-card p-5">
+        <h2 class="font-display font-bold text-[15px] text-slate-900 mb-1">Pending Reviews</h2>
+        <p class="text-slate-400 text-[12px] mb-4">Awaiting your evaluation</p>
+        <div class="divide-y divide-slate-100">
+          <div class="flex items-center justify-between py-2.5 gap-2">
+            <div><div class="text-[12.5px] font-semibold">Sarah Johnson</div><div class="text-[11px] text-slate-400">Quiz Submission · Leadership</div></div>
+            <button class="text-[11px] font-bold border border-slate-200 text-slate-600 px-2.5 py-1 rounded-lg hover:bg-slate-50">Review</button>
+          </div>
+          <div class="flex items-center justify-between py-2.5 gap-2">
+            <div><div class="text-[12.5px] font-semibold">Sarah Johnson</div><div class="text-[11px] text-slate-400">Essay Resubmission</div></div>
+            <button class="text-[11px] font-bold border border-slate-200 text-slate-600 px-2.5 py-1 rounded-lg hover:bg-slate-50">Review</button>
+          </div>
+          <div class="flex items-center justify-between py-2.5 gap-2">
+            <div><div class="text-[12.5px] font-semibold">Michael Chen</div><div class="text-[11px] text-slate-400">Assignment · Communication</div></div>
+            <button class="text-[11px] font-bold bg-brand-50 text-brand-600 border border-brand-200 px-2.5 py-1 rounded-lg hover:bg-brand-100">Urgent</button>
+          </div>
+          <div class="flex items-center justify-between py-2.5 gap-2">
+            <div><div class="text-[12.5px] font-semibold">Emily Rodriguez</div><div class="text-[11px] text-slate-400">Final Exam Submission</div></div>
+            <button class="text-[11px] font-bold border border-slate-200 text-slate-600 px-2.5 py-1 rounded-lg hover:bg-slate-50">Review</button>
+          </div>
+        </div>
+      </div>
+      <!-- Week stats -->
+      <div class="bg-white rounded-2xl shadow-card p-5">
+        <h2 class="font-display font-bold text-[15px] text-slate-900 mb-4">This Week</h2>
+        <div class="flex flex-col gap-2.5">
+          <div class="flex justify-between items-center bg-amber-50 rounded-xl px-3.5 py-2.5"><span class="text-[12.5px] text-slate-600">Feedback Given</span><strong class="font-display font-black text-amber-500">18</strong></div>
+          <div class="flex justify-between items-center bg-sky-50 rounded-xl px-3.5 py-2.5"><span class="text-[12.5px] text-slate-600">Sessions Held</span><strong class="font-display font-black text-sky-500">5</strong></div>
+          <div class="flex justify-between items-center bg-emerald-50 rounded-xl px-3.5 py-2.5"><span class="text-[12.5px] text-slate-600">Modules Updated</span><strong class="font-display font-black text-emerald-500">2</strong></div>
+          <div class="flex justify-between items-center bg-brand-50 rounded-xl px-3.5 py-2.5"><span class="text-[12.5px] text-slate-600">Pending Reviews</span><strong class="font-display font-black text-brand-500">12</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MY STUDENTS ════════ -->
+<div class="view" id="view-students">
+  <div class="mb-6">
+    <h1 class="font-display text-[28px] font-black tracking-tight">My Students</h1>
+    <p class="text-slate-500 text-[13.5px] mt-1">Monitor progress, evaluate assignments, and provide personalized feedback</p>
+  </div>
+
+  <!-- KPI -->
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between">
+      <div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Total Students</p><p class="font-display text-[32px] font-black leading-none">7</p></div>
+      <div class="w-11 h-11 bg-sky-50 rounded-xl flex items-center justify-center text-sky-500"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+    </div>
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between">
+      <div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Needs Attention</p><p class="font-display text-[32px] font-black text-amber-500 leading-none">2</p></div>
+      <div class="w-11 h-11 bg-amber-50 rounded-xl flex items-center justify-center text-amber-500"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    </div>
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between">
+      <div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Pending Evals</p><p class="font-display text-[32px] font-black text-brand-500 leading-none">7</p></div>
+      <div class="w-11 h-11 bg-brand-50 rounded-xl flex items-center justify-center text-brand-500"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+    </div>
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between">
+      <div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Avg. Progress</p><p class="font-display text-[32px] font-black text-emerald-500 leading-none">65%</p></div>
+      <div class="w-11 h-11 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-500"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-card p-6">
+    <div class="flex gap-3 mb-5">
+      <div class="flex-1 relative">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="student-search" oninput="filterStudents(this.value)" class="w-full border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-[13px] outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-50 transition-all" placeholder="Search by student name or module…"/>
+      </div>
+      <button class="border border-slate-200 rounded-xl px-4 text-[12.5px] font-semibold text-slate-600 flex items-center gap-2 hover:bg-slate-50 transition-colors">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        Filter
+      </button>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full" id="students-table">
+        <thead>
+          <tr class="border-b border-slate-100">
+            <th class="text-left text-[11px] font-bold text-slate-400 uppercase tracking-wide pb-3 px-2">Student</th>
+            <th class="text-left text-[11px] font-bold text-slate-400 uppercase tracking-wide pb-3 px-2">Assigned Module</th>
+            <th class="text-left text-[11px] font-bold text-slate-400 uppercase tracking-wide pb-3 px-2">Progress</th>
+            <th class="text-left text-[11px] font-bold text-slate-400 uppercase tracking-wide pb-3 px-2">Status</th>
+            <th class="text-left text-[11px] font-bold text-slate-400 uppercase tracking-wide pb-3 px-2">Pending</th>
+            <th class="text-left text-[11px] font-bold text-slate-400 uppercase tracking-wide pb-3 px-2">Action</th>
+          </tr>
+        </thead>
+        <tbody id="students-tbody">
+          <!-- Sarah Johnson -->
+          <tr class="st-row border-b border-slate-50 cursor-default" data-name="sarah johnson">
+            <td class="py-3.5 px-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-sky-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">SJ</div>
+                <div><div class="font-semibold text-[13px]">Sarah Johnson</div><div class="text-[11px] text-slate-400">sarah.j@company.com</div></div>
+              </div>
+            </td>
+            <td class="py-3.5 px-2"><div class="text-[13px] font-medium">Advanced Leadership Strategies</div><div class="text-[11px] text-slate-400">9/12 assignments</div></td>
+            <td class="py-3.5 px-2">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-black text-[13px] text-sky-500 w-8">75%</span>
+                <div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="prog-anim h-full bg-sky-500 rounded-full" data-w="75"></div></div>
+              </div>
+            </td>
+            <td class="py-3.5 px-2"><span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2.5 py-1 rounded-full">On Track</span></td>
+            <td class="py-3.5 px-2"><div class="flex flex-wrap gap-1"><span class="border border-brand-300 text-brand-600 text-[10.5px] font-bold px-2 py-0.5 rounded-full">Quiz Sub</span><span class="border border-violet-300 text-violet-600 text-[10.5px] font-bold px-2 py-0.5 rounded-full">Essay Rev</span></div></td>
+            <td class="py-3.5 px-2"><button onclick="go('messages')" class="text-[11.5px] font-semibold border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">Message</button></td>
+          </tr>
+          <!-- Michael Chen -->
+          <tr class="st-row border-b border-slate-50" data-name="michael chen">
+            <td class="py-3.5 px-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-teal-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">MC</div>
+                <div><div class="font-semibold text-[13px]">Michael Chen</div><div class="text-[11px] text-slate-400">michael.c@company.com</div></div>
+              </div>
+            </td>
+            <td class="py-3.5 px-2"><div class="text-[13px] font-medium">Effective Communication Skills</div><div class="text-[11px] text-slate-400">4/8 assignments</div></td>
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2"><span class="font-display font-black text-[13px] text-brand-500 w-8">45%</span><div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="prog-anim h-full bg-brand-500 rounded-full" data-w="45"></div></div></div></td>
+            <td class="py-3.5 px-2"><span class="bg-amber-50 text-amber-700 text-[11px] font-bold px-2.5 py-1 rounded-full">Needs Attention</span></td>
+            <td class="py-3.5 px-2"><div class="flex flex-wrap gap-1"><span class="border border-brand-300 text-brand-600 text-[10.5px] font-bold px-2 py-0.5 rounded-full">Assignment</span></div></td>
+            <td class="py-3.5 px-2"><button onclick="go('messages')" class="text-[11.5px] font-semibold bg-brand-50 text-brand-600 border border-brand-200 px-3 py-1.5 rounded-lg hover:bg-brand-100 transition-colors">Review</button></td>
+          </tr>
+          <!-- Emily Rodriguez -->
+          <tr class="st-row border-b border-slate-50" data-name="emily rodriguez">
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">ER</div><div><div class="font-semibold text-[13px]">Emily Rodriguez</div><div class="text-[11px] text-slate-400">emily.r@company.com</div></div></div></td>
+            <td class="py-3.5 px-2"><div class="text-[13px] font-medium">Project Management Fundamentals</div><div class="text-[11px] text-slate-400">9/10 assignments</div></td>
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2"><span class="font-display font-black text-[13px] text-emerald-500 w-8">92%</span><div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="prog-anim h-full bg-emerald-500 rounded-full" data-w="92"></div></div></div></td>
+            <td class="py-3.5 px-2"><span class="bg-sky-50 text-sky-700 text-[11px] font-bold px-2.5 py-1 rounded-full">Excellent</span></td>
+            <td class="py-3.5 px-2"><span class="border border-sky-300 text-sky-600 text-[10.5px] font-bold px-2 py-0.5 rounded-full">Final Exam</span></td>
+            <td class="py-3.5 px-2"><button onclick="go('messages')" class="text-[11.5px] font-semibold border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg hover:bg-slate-50">Message</button></td>
+          </tr>
+          <!-- David Kim -->
+          <tr class="st-row border-b border-slate-50" data-name="david kim">
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-full bg-brand-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">DK</div><div><div class="font-semibold text-[13px]">David Kim</div><div class="text-[11px] text-slate-400">david.k@company.com</div></div></div></td>
+            <td class="py-3.5 px-2"><div class="text-[13px] font-medium">Data Analytics for Business</div><div class="text-[11px] text-slate-400">3/15 assignments</div></td>
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2"><span class="font-display font-black text-[13px] text-rose-500 w-8">30%</span><div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="prog-anim h-full bg-rose-500 rounded-full" data-w="30"></div></div></div></td>
+            <td class="py-3.5 px-2"><span class="bg-amber-50 text-amber-700 text-[11px] font-bold px-2.5 py-1 rounded-full">Needs Attention</span></td>
+            <td class="py-3.5 px-2"><span class="text-slate-400 text-[11.5px] italic">No pending</span></td>
+            <td class="py-3.5 px-2"><button onclick="go('messages')" class="text-[11.5px] font-semibold bg-brand-50 text-brand-600 border border-brand-200 px-3 py-1.5 rounded-lg hover:bg-brand-100">Review</button></td>
+          </tr>
+          <!-- Jessica Taylor -->
+          <tr class="st-row border-b border-slate-50" data-name="jessica taylor">
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-full bg-violet-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">JT</div><div><div class="font-semibold text-[13px]">Jessica Taylor</div><div class="text-[11px] text-slate-400">jessica.t@company.com</div></div></div></td>
+            <td class="py-3.5 px-2"><div class="text-[13px] font-medium">Advanced Leadership Strategies</div><div class="text-[11px] text-slate-400">8/12 assignments</div></td>
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2"><span class="font-display font-black text-[13px] text-sky-500 w-8">68%</span><div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="prog-anim h-full bg-sky-500 rounded-full" data-w="68"></div></div></div></td>
+            <td class="py-3.5 px-2"><span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2.5 py-1 rounded-full">On Track</span></td>
+            <td class="py-3.5 px-2"><span class="border border-brand-300 text-brand-600 text-[10.5px] font-bold px-2 py-0.5 rounded-full">Quiz Sub</span></td>
+            <td class="py-3.5 px-2"><button onclick="go('messages')" class="text-[11.5px] font-semibold border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg hover:bg-slate-50">Message</button></td>
+          </tr>
+          <!-- Robert Martinez -->
+          <tr class="st-row border-b border-slate-50" data-name="robert martinez">
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-full bg-amber-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">RM</div><div><div class="font-semibold text-[13px]">Robert Martinez</div><div class="text-[11px] text-slate-400">robert.m@company.com</div></div></div></td>
+            <td class="py-3.5 px-2"><div class="text-[13px] font-medium">Technical Skills Bootcamp</div><div class="text-[11px] text-slate-400">17/20 assignments</div></td>
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2"><span class="font-display font-black text-[13px] text-emerald-500 w-8">88%</span><div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="prog-anim h-full bg-emerald-500 rounded-full" data-w="88"></div></div></div></td>
+            <td class="py-3.5 px-2"><span class="bg-sky-50 text-sky-700 text-[11px] font-bold px-2.5 py-1 rounded-full">Excellent</span></td>
+            <td class="py-3.5 px-2"><div class="flex flex-wrap gap-1"><span class="border border-violet-300 text-violet-600 text-[10.5px] font-bold px-2 py-0.5 rounded-full">Project S.</span><span class="border border-brand-300 text-brand-600 text-[10.5px] font-bold px-2 py-0.5 rounded-full">Quiz Sub</span></div></td>
+            <td class="py-3.5 px-2"><button onclick="go('messages')" class="text-[11.5px] font-semibold border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg hover:bg-slate-50">Message</button></td>
+          </tr>
+          <!-- Amanda Wilson -->
+          <tr class="st-row" data-name="amanda wilson">
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-full bg-pink-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">AW</div><div><div class="font-semibold text-[13px]">Amanda Wilson</div><div class="text-[11px] text-slate-400">amanda.w@company.com</div></div></div></td>
+            <td class="py-3.5 px-2"><div class="text-[13px] font-medium">Team Building &amp; Collaboration</div><div class="text-[11px] text-slate-400">5/9 assignments</div></td>
+            <td class="py-3.5 px-2"><div class="flex items-center gap-2"><span class="font-display font-black text-[13px] text-sky-500 w-8">55%</span><div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="prog-anim h-full bg-sky-500 rounded-full" data-w="55"></div></div></div></td>
+            <td class="py-3.5 px-2"><span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2.5 py-1 rounded-full">On Track</span></td>
+            <td class="py-3.5 px-2"><span class="text-slate-400 text-[11.5px] italic">No pending</span></td>
+            <td class="py-3.5 px-2"><button onclick="go('messages')" class="text-[11.5px] font-semibold border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg hover:bg-slate-50">Message</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MODULES ════════ -->
+<div class="view" id="view-modules">
+  <div class="flex items-start justify-between mb-6">
+    <div><h1 class="font-display text-[28px] font-black tracking-tight">Training Modules</h1><p class="text-slate-500 text-[13.5px] mt-1">Create and manage your course content and learning materials</p></div>
+    <button onclick="toggleCreateMod()" class="orange-grad text-white font-semibold text-[13px] px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity flex items-center gap-2">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Create Module
+    </button>
+  </div>
+
+  <!-- KPIs -->
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between"><div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Total Modules</p><p class="font-display text-[32px] font-black leading-none">4</p></div><div class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div></div>
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between"><div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Published</p><p class="font-display text-[32px] font-black text-emerald-500 leading-none">3</p></div><div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-500"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between"><div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Total Enrolled</p><p class="font-display text-[32px] font-black text-sky-500 leading-none">75</p></div><div class="w-10 h-10 bg-sky-50 rounded-xl flex items-center justify-center text-sky-500"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div></div>
+    <div class="bg-white rounded-2xl p-5 shadow-card flex items-center justify-between"><div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1.5">Drafts</p><p class="font-display text-[32px] font-black text-brand-500 leading-none">1</p></div><div class="w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center text-brand-500"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div></div>
+  </div>
+
+  <!-- Create form -->
+  <div id="create-mod-form" class="hidden bg-white rounded-2xl shadow-card p-6 mb-6">
+    <h3 class="font-display font-bold text-[16px] mb-4">New Training Module</h3>
+    <div class="grid grid-cols-2 gap-4 mb-4">
+      <div><label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">Title</label><input class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-[13px] outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-50" placeholder="Module title…"/></div>
+      <div><label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">Category</label><select class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-[13px] outline-none focus:border-brand-400 bg-white"><option>Leadership</option><option>Technical</option><option>Communication</option><option>Management</option></select></div>
+    </div>
+    <div class="mb-4"><label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">Description</label><textarea class="w-full border border-slate-200 rounded-xl px-4 py-3 text-[13px] outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-50 min-h-[80px] resize-y" placeholder="Describe what students will learn…"></textarea></div>
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <div class="upload-zone border-2 border-dashed border-slate-200 rounded-xl p-5 text-center cursor-pointer transition-all"><div class="text-3xl mb-2">🎬</div><div class="font-display font-bold text-[13px] text-slate-700">Video Content</div><div class="text-[11.5px] text-slate-400 mt-1">MP4, MOV, AVI</div></div>
+      <div class="upload-zone border-2 border-dashed border-slate-200 rounded-xl p-5 text-center cursor-pointer transition-all"><div class="text-3xl mb-2">📄</div><div class="font-display font-bold text-[13px] text-slate-700">Documents</div><div class="text-[11.5px] text-slate-400 mt-1">PDF, DOCX, PPT</div></div>
+    </div>
+    <div class="flex gap-3">
+      <button class="orange-grad text-white font-semibold text-[13px] px-5 py-2.5 rounded-xl hover:opacity-90">Publish Module</button>
+      <button class="border border-slate-200 text-slate-600 font-semibold text-[13px] px-5 py-2.5 rounded-xl hover:bg-slate-50">Save Draft</button>
+      <button onclick="toggleCreateMod()" class="border border-slate-200 text-slate-400 font-semibold text-[13px] px-5 py-2.5 rounded-xl hover:bg-slate-50">Cancel</button>
+    </div>
+  </div>
+
+  <h2 class="font-display font-bold text-[18px] mb-4">Your Modules</h2>
+
+  <!-- Module cards -->
+  <div class="grid grid-cols-1 gap-4">
+    <!-- Leadership -->
+    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-card-hover transition-shadow duration-200">
+      <div class="banner-leadership h-28 relative flex items-center justify-center"><span class="font-display text-3xl font-black text-white/20 tracking-tighter">LEADERSHIP</span><span class="absolute top-3 right-3 bg-emerald-400 text-white text-[10.5px] font-bold px-2.5 py-1 rounded-full">Published</span></div>
+      <div class="p-5">
+        <div class="font-display font-black text-[16px] mb-1.5">Advanced Leadership Strategies</div>
+        <div class="text-slate-500 text-[12.5px] mb-3 leading-relaxed">Comprehensive leadership training covering strategic thinking, decision-making, and team management.</div>
+        <div class="flex gap-4 text-[12px] text-slate-500 mb-4">
+          <span class="flex items-center gap-1">🎬 12 videos</span>
+          <span class="flex items-center gap-1">📄 8 docs</span>
+          <span class="flex items-center gap-1">📋 5 quizzes</span>
+        </div>
+        <div class="flex items-center justify-between pt-3.5 border-t border-slate-100">
+          <div class="flex gap-5">
+            <div><div class="font-display font-black text-sky-500 text-[17px]">24</div><div class="text-[11px] text-slate-400">Enrolled</div></div>
+            <div><div class="font-display font-black text-[17px]">Mar 1, 2026</div><div class="text-[11px] text-slate-400">Created</div></div>
+          </div>
+          <div class="flex gap-2 items-center">
+            <button class="border border-slate-200 text-slate-600 text-[12px] font-semibold px-3.5 py-1.5 rounded-xl hover:bg-slate-50">Edit</button>
+            <button class="border border-slate-200 text-slate-600 text-[12px] font-semibold px-3.5 py-1.5 rounded-xl hover:bg-slate-50 flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Preview</button>
+            <button class="w-8 h-8 bg-rose-50 text-rose-500 border border-rose-100 rounded-xl flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Communication -->
+    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-card-hover transition-shadow duration-200">
+      <div class="banner-communication h-28 relative flex items-center justify-center"><span class="font-display text-3xl font-black text-white/20 tracking-tighter">COMMUNICATION</span><span class="absolute top-3 right-3 bg-emerald-400 text-white text-[10.5px] font-bold px-2.5 py-1 rounded-full">Published</span></div>
+      <div class="p-5">
+        <div class="font-display font-black text-[16px] mb-1.5">Effective Communication Skills</div>
+        <div class="text-slate-500 text-[12.5px] mb-3 leading-relaxed">Master verbal and written communication techniques for professional and interpersonal effectiveness.</div>
+        <div class="flex gap-4 text-[12px] text-slate-500 mb-4"><span>🎬 8 videos</span><span>📄 5 docs</span><span>📋 4 quizzes</span></div>
+        <div class="flex items-center justify-between pt-3.5 border-t border-slate-100">
+          <div class="flex gap-5"><div><div class="font-display font-black text-sky-500 text-[17px]">18</div><div class="text-[11px] text-slate-400">Enrolled</div></div><div><div class="font-display font-black text-[17px]">Feb 12, 2026</div><div class="text-[11px] text-slate-400">Created</div></div></div>
+          <div class="flex gap-2 items-center"><button class="border border-slate-200 text-slate-600 text-[12px] font-semibold px-3.5 py-1.5 rounded-xl hover:bg-slate-50">Edit</button><button class="border border-slate-200 text-slate-600 text-[12px] font-semibold px-3.5 py-1.5 rounded-xl hover:bg-slate-50">👁 Preview</button><button class="w-8 h-8 bg-rose-50 text-rose-500 border border-rose-100 rounded-xl flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+    <!-- PM -->
+    <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-card-hover transition-shadow duration-200">
+      <div class="banner-pm h-28 relative flex items-center justify-center"><span class="font-display text-3xl font-black text-white/20 tracking-tighter">PROJECT MGT</span><span class="absolute top-3 right-3 bg-emerald-400 text-white text-[10.5px] font-bold px-2.5 py-1 rounded-full">Published</span></div>
+      <div class="p-5">
+        <div class="font-display font-black text-[16px] mb-1.5">Project Management Fundamentals</div>
+        <div class="text-slate-500 text-[12.5px] mb-3 leading-relaxed">Learn core project planning, agile methodologies, risk management, and stakeholder communication.</div>
+        <div class="flex gap-4 text-[12px] text-slate-500 mb-4"><span>🎬 10 videos</span><span>📄 7 docs</span><span>📋 3 quizzes</span></div>
+        <div class="flex items-center justify-between pt-3.5 border-t border-slate-100">
+          <div class="flex gap-5"><div><div class="font-display font-black text-sky-500 text-[17px]">20</div><div class="text-[11px] text-slate-400">Enrolled</div></div><div><div class="font-display font-black text-[17px]">Jan 20, 2026</div><div class="text-[11px] text-slate-400">Created</div></div></div>
+          <div class="flex gap-2 items-center"><button class="border border-slate-200 text-slate-600 text-[12px] font-semibold px-3.5 py-1.5 rounded-xl hover:bg-slate-50">Edit</button><button class="border border-slate-200 text-slate-600 text-[12px] font-semibold px-3.5 py-1.5 rounded-xl hover:bg-slate-50">👁 Preview</button><button class="w-8 h-8 bg-rose-50 text-rose-500 border border-rose-100 rounded-xl flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+    <!-- Draft -->
+    <div class="bg-white rounded-2xl shadow-card overflow-hidden opacity-75 hover:opacity-100 hover:shadow-card-hover transition-all duration-200">
+      <div class="banner-draft h-28 relative flex items-center justify-center"><span class="font-display text-3xl font-black text-white/20 tracking-tighter">DATA ANALYTICS</span><span class="absolute top-3 right-3 bg-slate-400 text-white text-[10.5px] font-bold px-2.5 py-1 rounded-full">Draft</span></div>
+      <div class="p-5">
+        <div class="font-display font-black text-[16px] mb-1.5">Data Analytics for Business</div>
+        <div class="text-slate-500 text-[12.5px] mb-3 leading-relaxed">Introduction to data analysis tools, visualization techniques, and business intelligence reporting.</div>
+        <div class="flex gap-4 text-[12px] text-slate-500 mb-4"><span>🎬 0 videos</span><span>📄 2 docs</span><span>📋 0 quizzes</span></div>
+        <div class="flex items-center justify-between pt-3.5 border-t border-slate-100">
+          <div class="flex gap-5"><div><div class="font-display font-black text-slate-300 text-[17px]">—</div><div class="text-[11px] text-slate-400">Not published</div></div><div><div class="font-display font-black text-[17px]">Apr 28, 2026</div><div class="text-[11px] text-slate-400">Created</div></div></div>
+          <div class="flex gap-2 items-center"><button class="orange-grad text-white text-[12px] font-semibold px-3.5 py-1.5 rounded-xl hover:opacity-90">Publish</button><button class="border border-slate-200 text-slate-600 text-[12px] font-semibold px-3.5 py-1.5 rounded-xl hover:bg-slate-50">Edit</button><button class="w-8 h-8 bg-rose-50 text-rose-500 border border-rose-100 rounded-xl flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MESSAGES ════════ -->
+<div class="view" id="view-messages">
+  <div class="mb-6"><h1 class="font-display text-[28px] font-black tracking-tight">Messages</h1><p class="text-slate-500 text-[13.5px] mt-1">Communicate with your students and share feedback</p></div>
+  <div class="grid grid-cols-[280px_1fr] rounded-2xl overflow-hidden border border-slate-200 shadow-card-hover" style="height:calc(100vh - 148px)">
+    <!-- Contact list -->
+    <div class="bg-white flex flex-col border-r border-slate-100">
+      <div class="px-4 pt-4 pb-3">
+        <div class="flex items-baseline justify-between mb-3">
+          <h3 class="font-display font-bold text-[15px]">Inbox</h3>
+          <span class="bg-rose-100 text-rose-600 text-[9.5px] font-black px-2 py-0.5 rounded-full">3 unread</span>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-[12.5px] text-slate-400">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Search students…
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto divide-y divide-slate-50">
+        <div class="msg-contact px-4 py-3 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 transition-colors relative bg-amber-50/60" onclick="openChat(this,'Sarah Johnson','Advanced Leadership','SJ','bg-sky-500',true)">
+          <div class="w-9 h-9 rounded-full bg-sky-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0 relative">SJ<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-white animate-pulse-dot"></span></div>
+          <div class="flex-1 min-w-0"><div class="font-semibold text-[12.5px]">Sarah Johnson</div><div class="text-[11px] text-slate-400">Advanced Leadership</div><div class="text-[11.5px] text-slate-500 truncate mt-0.5">Thank you for the detailed feedback…</div></div>
+          <span class="bg-brand-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shrink-0">2</span>
+        </div>
+        <div class="msg-contact px-4 py-3 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 transition-colors relative" onclick="openChat(this,'Michael Chen','Communication Skills','MC','bg-teal-500',true)">
+          <div class="w-9 h-9 rounded-full bg-teal-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0 relative">MC<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-white animate-pulse-dot"></span></div>
+          <div class="flex-1 min-w-0"><div class="font-semibold text-[12.5px]">Michael Chen</div><div class="text-[11px] text-slate-400">Communication Skills</div><div class="text-[11.5px] text-slate-500 truncate mt-0.5">Could we schedule a call?</div></div>
+        </div>
+        <div class="msg-contact px-4 py-3 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 transition-colors relative" onclick="openChat(this,'Emily Rodriguez','Project Management','ER','bg-emerald-500',false)">
+          <div class="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">ER</div>
+          <div class="flex-1 min-w-0"><div class="font-semibold text-[12.5px]">Emily Rodriguez</div><div class="text-[11px] text-slate-400">Project Management</div><div class="text-[11.5px] text-slate-500 truncate mt-0.5">I've submitted my final presentation</div></div>
+          <span class="bg-brand-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shrink-0">1</span>
+        </div>
+        <div class="msg-contact px-4 py-3 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 transition-colors relative" onclick="openChat(this,'David Kim','Data Analytics','DK','bg-brand-500',false)">
+          <div class="w-9 h-9 rounded-full bg-brand-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">DK</div>
+          <div class="flex-1 min-w-0"><div class="font-semibold text-[12.5px]">David Kim</div><div class="text-[11px] text-slate-400">Data Analytics</div><div class="text-[11.5px] text-slate-500 truncate mt-0.5">Thanks for the additional resources!</div></div>
+        </div>
+        <div class="msg-contact px-4 py-3 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 transition-colors relative" onclick="openChat(this,'Jessica Taylor','Advanced Leadership','JT','bg-violet-500',true)">
+          <div class="w-9 h-9 rounded-full bg-violet-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0 relative">JT<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-white animate-pulse-dot"></span></div>
+          <div class="flex-1 min-w-0"><div class="font-semibold text-[12.5px]">Jessica Taylor</div><div class="text-[11px] text-slate-400">Advanced Leadership</div><div class="text-[11.5px] text-slate-500 truncate mt-0.5">I have a question about the case study</div></div>
+        </div>
+        <div class="msg-contact px-4 py-3 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 transition-colors relative" onclick="openChat(this,'Robert Martinez','Technical Skills','RM','bg-amber-500',false)">
+          <div class="w-9 h-9 rounded-full bg-amber-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">RM</div>
+          <div class="flex-1 min-w-0"><div class="font-semibold text-[12.5px]">Robert Martinez</div><div class="text-[11px] text-slate-400">Technical Skills</div><div class="text-[11.5px] text-slate-500 truncate mt-0.5">Great session today!</div></div>
+        </div>
+        <div class="msg-contact px-4 py-3 flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 transition-colors relative" onclick="openChat(this,'Amanda Wilson','Team Building','AW','bg-pink-500',false)">
+          <div class="w-9 h-9 rounded-full bg-pink-500 flex items-center justify-center font-display text-xs font-black text-white shrink-0">AW</div>
+          <div class="flex-1 min-w-0"><div class="font-semibold text-[12.5px]">Amanda Wilson</div><div class="text-[11px] text-slate-400">Team Building</div><div class="text-[11.5px] text-slate-500 truncate mt-0.5">When will the next module be available?</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat window -->
+    <div class="flex flex-col bg-slate-50">
+      <!-- Topbar -->
+      <div class="bg-white px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="cw-av" class="w-9 h-9 rounded-full flex items-center justify-center font-display text-xs font-black text-white bg-sky-500">SJ</div>
+          <div>
+            <div id="cw-name" class="font-display font-black text-[15px]">Sarah Johnson</div>
+            <div id="cw-status" class="text-emerald-500 text-[11.5px] font-medium">● Online · Advanced Leadership</div>
+          </div>
+        </div>
+        <button class="border border-slate-200 text-slate-500 text-[13px] px-3 py-1.5 rounded-xl hover:bg-slate-50">⋯</button>
+      </div>
+      <!-- Messages -->
+      <div id="cw-msgs" class="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-3.5"></div>
+      <!-- Input -->
+      <div class="bg-white border-t border-slate-100 px-4 py-3.5 flex items-center gap-3">
+        <button class="w-9 h-9 border border-slate-200 rounded-xl flex items-center justify-center text-slate-400 hover:bg-slate-50 text-lg shrink-0">📎</button>
+        <input id="cw-inp" onkeydown="sendMsg(event)" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-[13px] outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-50 transition-all" placeholder="Type your message to student…"/>
+        <button onclick="sendMsg({key:'Enter'})" class="orange-grad text-white font-semibold text-[13px] px-5 py-2.5 rounded-xl hover:opacity-90 shrink-0">Send</button>
+      </div>
+      <div class="text-center text-slate-400 text-[10.5px] pb-2.5">Press Enter to send · Attach documents to share feedback files</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<style>
+  .nav-btn.active-nav { background: rgba(255,107,0,0.14) !important; color: #ff6b00 !important; }
+  .msg-contact.active { background: #fff8f0 !important; border-left: 3px solid #ff6b00; }
+</style>
+
+<script>
+/* NAV */
+function go(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(n => {
+    n.classList.remove('active-nav');
+    if (n.dataset.view === v) n.classList.add('active-nav');
+  });
+  if (v === 'messages') setTimeout(initDefaultChat, 50);
+  if (v === 'students') setTimeout(animateBars, 100);
+  if (v === 'modules') setTimeout(animateBars, 100);
+}
+
+/* TOGGLE CREATE FORMS */
+function toggleCreateDB() {
+  const f = document.getElementById('create-db');
+  const p = document.getElementById('create-db-placeholder');
+  f.classList.toggle('hidden');
+  p.classList.toggle('hidden');
+}
+function toggleCreateMod() {
+  document.getElementById('create-mod-form').classList.toggle('hidden');
+}
+
+/* STUDENT SEARCH */
+function filterStudents(q) {
+  document.querySelectorAll('#students-tbody .st-row').forEach(r => {
+    r.style.display = r.dataset.name.includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+
+/* PROGRESS BARS */
+function animateBars() {
+  document.querySelectorAll('.prog-anim').forEach(b => {
+    const target = b.dataset.w + '%';
+    b.style.width = '0';
+    requestAnimationFrame(() => setTimeout(() => { b.style.width = target; }, 50));
+  });
+}
+
+/* CHAT */
+const convos = {
+  'Sarah Johnson': [
+    { s: false, t: "Hi Dr. Williams, I have a question about the leadership assessment." },
+    { s: true,  t: "Hello Sarah! I'd be happy to help. What specific aspect would you like to discuss?" },
+    { s: false, t: "I'm struggling with the strategic planning section. Could you provide some guidance?" },
+    { s: true,  t: "Absolutely. Strategic planning requires understanding both internal capabilities and external market conditions. Let me share a framework document with you.", file: "Strategic_Planning_Framework.pdf" },
+    { s: false, t: "That would be incredibly helpful, thank you!" },
+    { s: true,  t: "I've attached the framework. Review pages 5–8 for the SWOT analysis approach, and pages 12–15 for implementation strategies.", file: "Strategic_Planning_Framework.pdf" },
+    { s: false, t: "Just reviewed the document. The SWOT section is very clear now!" },
+    { s: false, t: "Thank you for the detailed feedback on my assignment!" },
+  ],
+  'Michael Chen':   [{ s:false,t:"Could we schedule a call to discuss the project?"},{s:true,t:"Sure Michael! Thursday 2 PM works for me."}],
+  'Emily Rodriguez':[{ s:false,t:"I've submitted my final presentation for review."},{s:true,t:"Great job Emily! I'll review it today and send feedback."}],
+  'David Kim':      [{ s:false,t:"Thanks for the additional resources!"},{s:true,t:"You're welcome David. Keep working through module 4!"}],
+  'Jessica Taylor': [{ s:false,t:"I have a question about the case study in module 7."},{s:true,t:"Of course! Which part specifically is unclear?"}],
+  'Robert Martinez':[{ s:false,t:"Great session today Dr. Williams!"},{s:true,t:"Excellent work Robert. You're making fantastic progress! 🎉"}],
+  'Amanda Wilson':  [{ s:false,t:"When will the next module be available?"},{s:true,t:"Module 6 goes live next Monday. I'll send you the details."}],
+};
+
+function buildMessages(name) {
+  const c = document.getElementById('cw-msgs');
+  c.innerHTML = '';
+  const msgs = convos[name] || [];
+  msgs.forEach((m, i) => {
+    const mins = 15 + i * 3;
+    const t = `2:${mins < 60 ? String(mins).padStart(2,'0') : '59'} PM`;
+    const d = document.createElement('div');
+    d.className = 'flex flex-col max-w-[66%] ' + (m.s ? 'self-end items-end' : 'self-start items-start');
+    let inner = `<div class="bubble-${m.s?'sent':'recv'} px-4 py-2.5 rounded-2xl text-[13px] leading-relaxed">${m.t}</div>`;
+    if (m.file) {
+      const cls = m.s ? 'file-chip-sent text-white/80' : '';
+      inner += `<div class="file-chip ${cls}">📎 <span>${m.file}</span></div>`;
+    }
+    inner += `<div class="text-[10.5px] text-slate-400 mt-1">${t}</div>`;
+    d.innerHTML = inner;
+    c.appendChild(d);
+  });
+  c.scrollTop = c.scrollHeight;
+}
+
+function openChat(el, name, mod, init, bgClass, online) {
+  document.querySelectorAll('.msg-contact').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const ub = el.querySelector('[class*="bg-brand-500"]');
+  if (ub && ub.textContent.match(/^\d+$/)) ub.remove();
+  const av = document.getElementById('cw-av');
+  av.className = `w-9 h-9 rounded-full flex items-center justify-center font-display text-xs font-black text-white ${bgClass}`;
+  av.textContent = init;
+  document.getElementById('cw-name').textContent = name;
+  const st = document.getElementById('cw-status');
+  st.textContent = (online ? '● Online · ' : '○ Offline · ') + mod;
+  st.className = (online ? 'text-emerald-500' : 'text-slate-400') + ' text-[11.5px] font-medium';
+  buildMessages(name);
+}
+
+function initDefaultChat() { buildMessages('Sarah Johnson'); }
+
+function sendMsg(e) {
+  if (e.key !== 'Enter') return;
+  const inp = document.getElementById('cw-inp');
+  const text = inp.value.trim();
+  if (!text) return;
+  const c = document.getElementById('cw-msgs');
+  const now = new Date();
+  const t = `${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} ${now.getHours()<12?'AM':'PM'}`;
+  const d = document.createElement('div');
+  d.className = 'flex flex-col max-w-[66%] self-end items-end';
+  d.innerHTML = `<div class="bubble-sent px-4 py-2.5 rounded-2xl text-[13px] leading-relaxed">${text}</div><div class="text-[10.5px] text-slate-400 mt-1">${t}</div>`;
+  c.appendChild(d);
+  inp.value = '';
+  c.scrollTop = c.scrollHeight;
+}
+
+/* INIT */
+window.addEventListener('load', () => {
+  animateBars();
+  initDefaultChat();
+});
+</script>
+</body>
+</html>

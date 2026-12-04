@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Portal - SkillElevate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between flex-shrink-0">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg text-gray-900 block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-gray-500 block">Employee Portal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="employee-portal.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="my-courses.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span>My Courses</span>
+                </a>
+                <a href="achievements.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    <span>Achievements</span>
+                </a>
+                <a href="chat.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                    <span>Chat</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-gray-100">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-gray-600 bg-white border border-gray-200 hover:bg-gray-50 px-4 py-2.5 rounded-lg font-medium transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-10">
+        <!-- Header -->
+        <header class="mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2" id="welcome-message">Welcome back, Loading...</h1>
+            <p class="text-gray-500">Track your learning progress and continue your development journey</p>
+        </header>
+
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column (Span 2) -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Personal Progress Overview Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+                    <h2 class="text-lg font-bold text-gray-900 mb-6">Personal Progress Overview</h2>
+                    
+                    <!-- Stats inside the card -->
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-6 mb-8">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500 mb-1">Courses Enrolled</p>
+                            <p class="text-3xl font-bold text-gray-900" id="courses-enrolled">-</p>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500 mb-1">Completed</p>
+                            <p class="text-3xl font-bold text-green-500" id="courses-completed">-</p>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500 mb-1">Certificates</p>
+                            <p class="text-3xl font-bold text-blue-600" id="certificates">-</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Overall Completion -->
+                        <div class="flex flex-col items-start w-full">
+                            <p class="text-sm font-medium text-gray-600 mb-4">Overall Completion</p>
+                            <div class="relative w-40 h-40 self-center">
+                                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                    <path class="text-gray-100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="5" />
+                                    <path id="overall-completion-svg" class="text-blue-800" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div class="text-center mt-6 self-center flex items-baseline space-x-1">
+                                <span class="text-3xl font-bold text-blue-800" id="overall-completion-text">0%</span>
+                                <span class="text-sm font-medium text-gray-500">Complete</span>
+                            </div>
+                        </div>
+
+                        <!-- Skills Progress -->
+                        <div class="flex flex-col items-start w-full">
+                            <p class="text-sm font-medium text-gray-600 mb-4">Skills Progress</p>
+                            <div class="relative w-48 h-24 self-center mt-4">
+                                <svg viewBox="0 0 100 50" class="w-full h-full overflow-visible">
+                                    <!-- Outer ring (Leadership) -->
+                                    <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#f3f4f6" stroke-width="8" stroke-linecap="round"/>
+                                    <path id="skill-ring-leadership" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#1e3a8a" stroke-width="8" stroke-dasharray="0, 125" stroke-linecap="round"/>
+                                    
+                                    <!-- Middle ring (Communication) -->
+                                    <path d="M 22 50 A 28 28 0 0 1 78 50" fill="none" stroke="#f3f4f6" stroke-width="8" stroke-linecap="round"/>
+                                    <path id="skill-ring-communication" d="M 22 50 A 28 28 0 0 1 78 50" fill="none" stroke="#3b82f6" stroke-width="8" stroke-dasharray="0, 88" stroke-linecap="round"/>
+                                    
+                                    <!-- Inner ring (Technical) -->
+                                    <path d="M 34 50 A 16 16 0 0 1 66 50" fill="none" stroke="#f3f4f6" stroke-width="8" stroke-linecap="round"/>
+                                    <path id="skill-ring-technical" d="M 34 50 A 16 16 0 0 1 66 50" fill="none" stroke="#93c5fd" stroke-width="8" stroke-dasharray="0, 50" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <!-- Legend -->
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-3 text-xs font-medium text-gray-600 w-full mt-8 pl-4">
+                                <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-900 mr-2"></span> Leadership</div>
+                                <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-500 mr-2"></span> Communication</div>
+                                <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-300 mr-2"></span> Technical</div>
+                                <div class="flex items-center"><span class="w-3 h-3 rounded-full bg-gray-200 mr-2"></span> Management</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assigned Training Modules -->
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-lg font-bold text-gray-900">Assigned Training Modules</h2>
+                        <a href="my-courses.html" class="text-sm font-medium text-blue-600 hover:text-blue-800 transition">View All &gt;</a>
+                    </div>
+                    
+                    <div class="space-y-4" id="assigned-modules-container">
+                        <!-- Modules will be dynamically loaded here -->
+                        <div class="text-center py-6 text-gray-500">Loading modules...</div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Right Column (Span 1) -->
+            <div class="space-y-6">
+                
+                <!-- Recent Achievements -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-lg font-bold text-gray-900">Recent Achievements</h2>
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    
+                    <div class="space-y-5" id="recent-achievements-container">
+                        <!-- Achievements will be loaded here -->
+                        <div class="text-sm text-gray-500 text-center py-4">Loading achievements...</div>
+                    </div>
+                    
+                    <button onclick="alert('Your certificates are being compiled into a PDF. The download will begin shortly.')" class="w-full mt-8 flex items-center justify-center space-x-2 text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 py-2.5 rounded-lg transition shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span>Download Certificates (PDF)</span>
+                    </button>
+                </div>
+
+                <!-- This Week's Progress -->
+                <div class="bg-blue-800 rounded-2xl p-7 text-white shadow-md relative overflow-hidden">
+                    <!-- Background decoration -->
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-700 rounded-full opacity-50 blur-xl"></div>
+                    <div class="absolute -left-6 -bottom-6 w-24 h-24 bg-blue-900 rounded-full opacity-50 blur-xl"></div>
+                    
+                    <h2 class="text-lg font-bold mb-6 relative z-10">This Week's Progress</h2>
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex justify-between items-center border-b border-blue-700/50 pb-3">
+                            <span class="text-blue-100 text-sm font-medium">Learning Hours</span>
+                            <span class="font-bold text-lg" id="learning-hours">-</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-blue-700/50 pb-3">
+                            <span class="text-blue-100 text-sm font-medium">Modules Completed</span>
+                            <span class="font-bold text-lg" id="weekly-modules">-</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-100 text-sm font-medium">Assessments Passed</span>
+                            <span class="font-bold text-lg" id="weekly-assessments">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- You're on fire! -->
+                <div class="bg-green-50 rounded-2xl border border-green-100 p-7 text-center shadow-sm">
+                    <div class="bg-green-500 w-14 h-14 rounded-full flex items-center justify-center text-white mx-auto mb-5 shadow-sm">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-lg mb-2">You're on fire! 🔥</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed font-medium">Complete 2 more modules this week to earn the "Dedicated Learner" badge</p>
+                </div>
+                
+            </div>
+            
+        </div>
+    </main>
+
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            // Check auth and fetch dashboard data
+            const response = await fetch('backend/api/employee/dashboard.php');
+            if (!response.ok) {
+                if (response.status === 401) {
+                    window.location.href = 'index.html';
+                }
+                throw new Error('Failed to fetch dashboard data');
+            }
+            
+            const result = await response.json();
+            if (result.status === 'success') {
+                const data = result.data;
+                
+                // Update header
+                document.getElementById('welcome-message').textContent = `Welcome back, ${data.user.name.split(' ')[0]}!`;
+                
+                // Update overview stats
+                document.getElementById('courses-enrolled').textContent = data.overview.enrolled;
+                document.getElementById('courses-completed').textContent = data.overview.completed;
+                document.getElementById('certificates').textContent = data.overview.certificates;
+                
+                // Update overall completion
+                const overallPct = data.overview.overall_completion;
+                document.getElementById('overall-completion-text').textContent = overallPct + '%';
+                document.getElementById('overall-completion-svg').setAttribute('stroke-dasharray', `${overallPct}, 100`);
+                
+                // Update weekly stats
+                document.getElementById('learning-hours').textContent = data.weekly_stats.learning_hours + 'h';
+                document.getElementById('weekly-modules').textContent = data.weekly_stats.modules_completed;
+                document.getElementById('weekly-assessments').textContent = data.weekly_stats.assessments_passed;
+
+                // Update skills
+                if (data.skills && data.skills.length > 0) {
+                    const circumferences = {
+                        'Leadership': 125,
+                        'Communication': 88,
+                        'Technical': 50
+                    };
+                    data.skills.forEach(skill => {
+                        const ringId = 'skill-ring-' + skill.skill_name.toLowerCase();
+                        const ring = document.getElementById(ringId);
+                        if (ring) {
+                            const maxCirc = circumferences[skill.skill_name] || 100;
+                            // Progress is a percentage
+                            const fill = (skill.progress / 100) * maxCirc;
+                            ring.setAttribute('stroke-dasharray', `${fill}, ${maxCirc}`);
+                        }
+                    });
+                }
+                
+                // Update assigned modules
+                const modulesContainer = document.getElementById('assigned-modules-container');
+                modulesContainer.innerHTML = ''; // Clear loading
+                
+                if (data.assigned_modules.length === 0) {
+                    modulesContainer.innerHTML = '<div class="text-center py-6 text-gray-500">No active modules assigned.</div>';
+                } else {
+                    data.assigned_modules.forEach(module => {
+                        const moduleHtml = `
+                            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="font-bold text-gray-900 text-lg">${module.title}</h3>
+                                    <span class="bg-gray-100 text-gray-600 text-xs px-2.5 py-1 rounded-md font-medium border border-gray-200">Status: ${module.status.replace('_', ' ')}</span>
+                                </div>
+                                <p class="text-sm text-gray-500 mb-5">Continuing your progress...</p>
+                                
+                                <div class="mb-5">
+                                    <div class="flex justify-between text-xs font-medium text-gray-600 mb-2">
+                                        <span>Progress</span>
+                                        <span class="text-blue-700">${module.progress}%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: ${module.progress}%"></div>
+                                    </div>
+                                </div>
+                                
+                                <a href="employee-course-view.html?id=${module.course_id}" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition text-sm flex items-center justify-center shadow-sm cursor-pointer">
+                                    Continue Learning <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        `;
+                        modulesContainer.insertAdjacentHTML('beforeend', moduleHtml);
+                    });
+                }
+                
+                // Update achievements
+                const achievementsContainer = document.getElementById('recent-achievements-container');
+                achievementsContainer.innerHTML = '';
+                
+                if (data.achievements.length === 0) {
+                    achievementsContainer.innerHTML = '<div class="text-center py-6 text-gray-500">No recent achievements yet. Keep learning!</div>';
+                } else {
+                    data.achievements.forEach(ach => {
+                        const dateObj = new Date(ach.earned_at);
+                        const formattedDate = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                        
+                        let bgClass = "bg-blue-600";
+                        if (ach.icon_color === 'yellow') bgClass = "bg-yellow-500";
+                        else if (ach.icon_color === 'green') bgClass = "bg-green-600";
+                        
+                        const achHtml = `
+                            <div class="flex items-center space-x-4">
+                                <div class="${bgClass} w-11 h-11 rounded-full flex items-center justify-center text-white flex-shrink-0 shadow-sm">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 text-sm">${ach.title}</h4>
+                                    <p class="text-xs text-gray-500 mt-0.5">Earned on ${formattedDate}</p>
+                                </div>
+                            </div>
+                        `;
+                        achievementsContainer.insertAdjacentHTML('beforeend', achHtml);
+                    });
+                }
+            } else {
+                console.error("Failed to load dashboard:", result.message);
+            }
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        }
+    });
+</script>
+</html>

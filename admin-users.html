@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Admin Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#0f172a] text-white flex flex-col justify-between flex-shrink-0 z-10 shadow-xl">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-slate-800">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-slate-400 block">Admin Control Panel</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="admin-dashboard.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-users.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span>User Management</span>
+                </a>
+                <a href="admin-modules.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    <span>Module Management</span>
+                </a>
+                <a href="admin-reports.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Reports</span>
+                </a>
+                <a href="admin-settings.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-slate-800">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-white bg-blue-700 hover:bg-blue-600 px-4 py-3 rounded-lg font-bold transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-10 bg-gray-50">
+        
+        <!-- Header -->
+        <header class="mb-8 flex justify-between items-end">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">User Management</h1>
+                <p class="text-gray-500">Approve registrations and manage user roles across the platform</p>
+            </div>
+            <button onclick="openAddUserModal()" class="bg-[#1e40af] text-white hover:bg-blue-800 px-5 py-2.5 rounded-lg text-sm font-bold flex items-center transition shadow-sm">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                Add New User
+            </button>
+        </header>
+
+        <!-- Main Card Container -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden mb-10">
+            
+            <!-- Tabs Header -->
+            <div class="border-b border-gray-100 p-6 pb-0">
+                <div class="bg-gray-50 p-1.5 rounded-xl inline-flex mb-6 border border-gray-100">
+                    <button id="tab-employees" onclick="switchTab('employees')" class="bg-white text-gray-900 font-bold px-5 py-2 rounded-lg shadow-sm text-sm transition">Employees</button>
+                    <button id="tab-hr" onclick="switchTab('hr')" class="text-gray-500 font-medium px-5 py-2 rounded-lg text-sm hover:text-gray-900 transition">HR Managers</button>
+                    <button id="tab-trainers" onclick="switchTab('trainers')" class="text-gray-500 font-medium px-5 py-2 rounded-lg text-sm hover:text-gray-900 transition">Trainers</button>
+                </div>
+            </div>
+
+            <!-- EMPLOYEES SECTION -->
+            <div id="section-employees" class="block">
+                <div class="px-6 py-4">
+                    <h2 class="text-xl font-bold text-gray-900 mb-1">Pending Employee Registrations</h2>
+                    <p class="text-sm text-gray-500">Review and approve employee access requests</p>
+                </div>
+
+            <!-- Users Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left min-w-[1000px]">
+                    <thead>
+                        <tr class="text-xs font-bold text-gray-900 border-y border-gray-100 bg-white">
+                            <th class="py-4 px-6 w-16 text-center">Avatar</th>
+                            <th class="py-4 px-6">Name</th>
+                            <th class="py-4 px-6">Email</th>
+                            <th class="py-4 px-6">Registration Date</th>
+                            <th class="py-4 px-6">Status</th>
+                            <th class="py-4 px-6 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employee-tbody" class="text-sm text-gray-700">
+                        
+                        <!-- Row 1: Alex Johnson -->
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                            <td class="py-4 px-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center mx-auto text-sm">AJ</div>
+                            </td>
+                            <td class="py-4 px-6 font-bold text-gray-900">Alex Johnson</td>
+                            <td class="py-4 px-6 text-gray-500">alex.j@company.com</td>
+                            <td class="py-4 px-6 text-gray-500 font-medium">April 1, 2026</td>
+                            <td class="py-4 px-6">
+                                <span class="bg-yellow-50 border border-yellow-200 text-yellow-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">Pending Approval</span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <div class="flex justify-end space-x-2">
+                                    <button class="bg-[#10B981] hover:bg-green-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        Approve
+                                    </button>
+                                    <button class="bg-white hover:bg-red-50 border border-red-200 hover:border-red-300 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        Reject
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2: Emma Davis -->
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                            <td class="py-4 px-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center mx-auto text-sm">ED</div>
+                            </td>
+                            <td class="py-4 px-6 font-bold text-gray-900">Emma Davis</td>
+                            <td class="py-4 px-6 text-gray-500">emma.d@company.com</td>
+                            <td class="py-4 px-6 text-gray-500 font-medium">April 1, 2026</td>
+                            <td class="py-4 px-6">
+                                <span class="bg-yellow-50 border border-yellow-200 text-yellow-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">Pending Approval</span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <div class="flex justify-end space-x-2">
+                                    <button class="bg-[#10B981] hover:bg-green-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        Approve
+                                    </button>
+                                    <button class="bg-white hover:bg-red-50 border border-red-200 hover:border-red-300 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        Reject
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3: Ryan Miller -->
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                            <td class="py-4 px-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center mx-auto text-sm">RM</div>
+                            </td>
+                            <td class="py-4 px-6 font-bold text-gray-900">Ryan Miller</td>
+                            <td class="py-4 px-6 text-gray-500">ryan.m@company.com</td>
+                            <td class="py-4 px-6 text-gray-500 font-medium">March 31, 2026</td>
+                            <td class="py-4 px-6">
+                                <span class="bg-yellow-50 border border-yellow-200 text-yellow-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">Pending Approval</span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <div class="flex justify-end space-x-2">
+                                    <button class="bg-[#10B981] hover:bg-green-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        Approve
+                                    </button>
+                                    <button class="bg-white hover:bg-red-50 border border-red-200 hover:border-red-300 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        Reject
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 4: Sophia Lee -->
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                            <td class="py-4 px-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center mx-auto text-sm">SL</div>
+                            </td>
+                            <td class="py-4 px-6 font-bold text-gray-900">Sophia Lee</td>
+                            <td class="py-4 px-6 text-gray-500">sophia.l@company.com</td>
+                            <td class="py-4 px-6 text-gray-500 font-medium">March 31, 2026</td>
+                            <td class="py-4 px-6">
+                                <span class="bg-yellow-50 border border-yellow-200 text-yellow-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">Pending Approval</span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <div class="flex justify-end space-x-2">
+                                    <button class="bg-[#10B981] hover:bg-green-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        Approve
+                                    </button>
+                                    <button class="bg-white hover:bg-red-50 border border-red-200 hover:border-red-300 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        Reject
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 5: Michael Chen -->
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="py-4 px-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center mx-auto text-sm">MC</div>
+                            </td>
+                            <td class="py-4 px-6 font-bold text-gray-900">Michael Chen</td>
+                            <td class="py-4 px-6 text-gray-500">m.chen@company.com</td>
+                            <td class="py-4 px-6 text-gray-500 font-medium">March 30, 2026</td>
+                            <td class="py-4 px-6">
+                                <span class="bg-yellow-50 border border-yellow-200 text-yellow-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">Pending Approval</span>
+                            </td>
+                            <td class="py-4 px-6">
+                                <div class="flex justify-end space-x-2">
+                                    <button class="bg-[#10B981] hover:bg-green-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        Approve
+                                    </button>
+                                    <button class="bg-white hover:bg-red-50 border border-red-200 hover:border-red-300 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        Reject
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination / Footer (Optional for UI completeness) -->
+            <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
+                <span class="text-sm text-gray-500">Showing 5 of 24 pending registrations</span>
+                <div class="flex space-x-1">
+                    <button class="px-3 py-1 bg-white border border-gray-200 rounded text-sm text-gray-500 shadow-sm cursor-not-allowed">Previous</button>
+                    <button class="px-3 py-1 bg-blue-600 border border-blue-600 rounded text-sm text-white shadow-sm">1</button>
+                    <button class="px-3 py-1 bg-white border border-gray-200 hover:bg-gray-50 rounded text-sm text-gray-700 shadow-sm">2</button>
+                    <button class="px-3 py-1 bg-white border border-gray-200 hover:bg-gray-50 rounded text-sm text-gray-700 shadow-sm">3</button>
+                    <button class="px-3 py-1 bg-white border border-gray-200 hover:bg-gray-50 rounded text-sm text-gray-700 shadow-sm">Next</button>
+                </div>
+            </div>
+            </div> <!-- End of Employees Section -->
+
+            <!-- HR MANAGERS SECTION -->
+            <div id="section-hr" class="hidden">
+                <div class="px-6 py-4 border-b border-gray-100">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900 mb-1">HR Managers</h2>
+                            <p class="text-sm text-gray-500">Manage human resources personnel</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left min-w-[1000px]">
+                        <thead>
+                            <tr class="text-xs font-bold text-gray-900 border-y border-gray-100 bg-gray-50/50">
+                                <th class="py-4 px-6 w-16 text-center">Avatar</th>
+                                <th class="py-4 px-6">Name</th>
+                                <th class="py-4 px-6">Email</th>
+                                <th class="py-4 px-6">Department</th>
+                                <th class="py-4 px-6">Status</th>
+                                <th class="py-4 px-6 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hr-tbody" class="text-sm text-gray-700">
+                            <!-- HR Row 1 -->
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                                <td class="py-4 px-6 text-center">
+                                    <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 font-bold flex items-center justify-center mx-auto text-sm">SJ</div>
+                                </td>
+                                <td class="py-4 px-6 font-bold text-gray-900">Sarah Jenkins</td>
+                                <td class="py-4 px-6 text-gray-500">sarah.j@company.com</td>
+                                <td class="py-4 px-6 text-gray-500 font-medium">Talent Acquisition</td>
+                                <td class="py-4 px-6">
+                                    <span class="bg-green-50 border border-green-200 text-green-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">Active</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex justify-end space-x-2">
+                                        <button class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 px-4 py-1.5 rounded-lg text-sm font-bold shadow-sm transition">Edit</button>
+                                        <button class="bg-white hover:bg-red-50 border border-red-200 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold shadow-sm transition">Suspend</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TRAINERS SECTION -->
+            <div id="section-trainers" class="hidden">
+                <div class="px-6 py-4 border-b border-gray-100">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900 mb-1">Trainers</h2>
+                            <p class="text-sm text-gray-500">Manage course instructors and trainers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left min-w-[1000px]">
+                        <thead>
+                            <tr class="text-xs font-bold text-gray-900 border-y border-gray-100 bg-gray-50/50">
+                                <th class="py-4 px-6 w-16 text-center">Avatar</th>
+                                <th class="py-4 px-6">Name</th>
+                                <th class="py-4 px-6">Email</th>
+                                <th class="py-4 px-6">Expertise</th>
+                                <th class="py-4 px-6">Status</th>
+                                <th class="py-4 px-6 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trainer-tbody" class="text-sm text-gray-700">
+                            <!-- Trainer Row 1 -->
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                                <td class="py-4 px-6 text-center">
+                                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 font-bold flex items-center justify-center mx-auto text-sm">MR</div>
+                                </td>
+                                <td class="py-4 px-6 font-bold text-gray-900">Marcus Reed</td>
+                                <td class="py-4 px-6 text-gray-500">m.reed@company.com</td>
+                                <td class="py-4 px-6 text-gray-500 font-medium">Leadership, Management</td>
+                                <td class="py-4 px-6">
+                                    <span class="bg-green-50 border border-green-200 text-green-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">Active</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex justify-end space-x-2">
+                                        <button class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 px-4 py-1.5 rounded-lg text-sm font-bold shadow-sm transition">Edit</button>
+                                        <button class="bg-white hover:bg-red-50 border border-red-200 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold shadow-sm transition">Suspend</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Trainer Row 2 -->
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                                <td class="py-4 px-6 text-center">
+                                    <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 font-bold flex items-center justify-center mx-auto text-sm">LT</div>
+                                </td>
+                                <td class="py-4 px-6 font-bold text-gray-900">Laura Torres</td>
+                                <td class="py-4 px-6 text-gray-500">l.torres@company.com</td>
+                                <td class="py-4 px-6 text-gray-500 font-medium">Technical Skills, IT</td>
+                                <td class="py-4 px-6">
+                                    <span class="bg-yellow-50 border border-yellow-200 text-yellow-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">On Leave</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <div class="flex justify-end space-x-2">
+                                        <button class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 px-4 py-1.5 rounded-lg text-sm font-bold shadow-sm transition">Edit</button>
+                                        <button class="bg-white hover:bg-red-50 border border-red-200 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold shadow-sm transition">Suspend</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        function switchTab(tabId) {
+            // Hide all sections
+            document.getElementById('section-employees').classList.add('hidden');
+            document.getElementById('section-employees').classList.remove('block');
+            
+            document.getElementById('section-hr').classList.add('hidden');
+            document.getElementById('section-hr').classList.remove('block');
+            
+            document.getElementById('section-trainers').classList.add('hidden');
+            document.getElementById('section-trainers').classList.remove('block');
+
+            // Reset all tabs to inactive state
+            const tabs = ['tab-employees', 'tab-hr', 'tab-trainers'];
+            tabs.forEach(tab => {
+                const el = document.getElementById(tab);
+                el.className = 'text-gray-500 font-medium px-5 py-2 rounded-lg text-sm hover:text-gray-900 transition';
+            });
+
+            // Show selected section
+            document.getElementById('section-' + tabId).classList.remove('hidden');
+            document.getElementById('section-' + tabId).classList.add('block');
+
+            // Set active state for selected tab
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.className = 'bg-white text-gray-900 font-bold px-5 py-2 rounded-lg shadow-sm text-sm transition';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchUsers();
+        });
+
+        async function fetchUsers() {
+            try {
+                const response = await fetch('backend/api/admin/users.php');
+                const result = await response.json();
+                if (result.status === 'success') {
+                    const users = result.data;
+                    const employees = users.filter(u => u.role === 'employee');
+                    const hrs = users.filter(u => u.role === 'hr');
+                    const trainers = users.filter(u => u.role === 'trainer');
+
+                    populateTable('employee-tbody', employees);
+                    populateTable('hr-tbody', hrs);
+                    populateTable('trainer-tbody', trainers);
+                }
+            } catch (error) {
+                console.error('Error fetching users:', error);
+            }
+        }
+
+        function populateTable(tbodyId, users) {
+            const tbody = document.getElementById(tbodyId);
+            if(!tbody) return;
+            
+            tbody.innerHTML = '';
+            if(users.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-gray-500">No users found in this category.</td></tr>`;
+                return;
+            }
+
+            users.forEach(user => {
+                const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0,2);
+                
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-gray-100 hover:bg-gray-50 transition';
+                tr.innerHTML = `
+                    <td class="py-4 px-6 text-center">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 font-bold flex items-center justify-center mx-auto text-sm">${initials}</div>
+                    </td>
+                    <td class="py-4 px-6 font-bold text-gray-900">${user.name}</td>
+                    <td class="py-4 px-6 text-gray-500">${user.email}</td>
+                    <td class="py-4 px-6 text-gray-500 font-medium">${user.department || '-'}</td>
+                    <td class="py-4 px-6">
+                        <span class="bg-green-50 border border-green-200 text-green-700 font-bold px-3 py-1 rounded-md text-xs shadow-sm">Active</span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <div class="flex justify-end space-x-2">
+                            <button onclick="deleteUser(${user.id})" class="bg-white hover:bg-red-50 border border-red-200 hover:border-red-300 text-red-500 px-4 py-1.5 rounded-lg text-sm font-bold flex items-center shadow-sm transition">
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`backend/api/admin/users.php?id=${userId}`, {
+                    method: 'DELETE',
+                });
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Refresh the user list
+                    fetchUsers();
+                } else {
+                    alert('Error deleting user: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                alert('Connection error. Failed to delete user.');
+            }
+        }
+
+        // Add New User Logic
+        function openAddUserModal() {
+            document.getElementById('addUserModal').classList.remove('hidden');
+        }
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').classList.add('hidden');
+            document.getElementById('addUserMessage').classList.add('hidden');
+        }
+
+        document.getElementById('addUserForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('addName').value;
+            const email = document.getElementById('addEmail').value;
+            const role = document.getElementById('addRole').value;
+            const department = document.getElementById('addDept').value;
+            const password = document.getElementById('addPassword').value;
+            
+            const msgDiv = document.getElementById('addUserMessage');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating...';
+            msgDiv.classList.add('hidden');
+
+            try {
+                const response = await fetch('backend/api/admin/users.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, role, department, password })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    msgDiv.textContent = data.message;
+                    msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-green-100 text-green-700 block";
+                    e.target.reset();
+                    fetchUsers(); // Refresh the table
+                    setTimeout(closeAddUserModal, 1500);
+                } else {
+                    msgDiv.textContent = data.message;
+                    msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-red-100 text-red-700 block";
+                }
+            } catch (error) {
+                msgDiv.textContent = 'Connection error. Ensure your PHP server is running.';
+                msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-red-100 text-red-700 block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create User';
+            }
+        });
+    </script>
+    
+    <!-- Add New User Modal -->
+    <div id="addUserModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-8 relative">
+            <button onclick="closeAddUserModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Add New User</h2>
+            <div id="addUserMessage" class="hidden p-3 rounded mb-4 text-sm font-medium"></div>
+            <form id="addUserForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" id="addName" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="email" id="addEmail" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Role</label>
+                    <select id="addRole" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <option value="employee">Employee</option>
+                        <option value="trainer">Trainer</option>
+                        <option value="hr">HR Manager</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Department</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" id="addDept">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="password" id="addPassword" required>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition">Create User</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

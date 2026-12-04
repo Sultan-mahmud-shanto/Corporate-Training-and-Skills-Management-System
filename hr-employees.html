@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Directory - HR Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between flex-shrink-0 z-10 shadow-xl">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-slate-800">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-slate-400 block">HR Manager Portal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="hr-dashboard.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="hr-employees.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span>My Employees</span>
+                </a>
+                <a href="hr-analytics.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <span>Analytics</span>
+                </a>
+                <a href="hr-messages.html" class="flex items-center space-x-3 text-slate-300 hover:bg-slate-800 hover:text-white px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                    <span>Messages</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-slate-800">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-white bg-blue-700 hover:bg-blue-600 px-4 py-3 rounded-lg font-bold transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-10 bg-white">
+        
+        <!-- Header -->
+        <header class="mb-8 flex justify-between items-end">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Employee Directory</h1>
+                <p class="text-gray-500">Manage your team and assign trainers to employees</p>
+            </div>
+            <button onclick="openAddEmployeeModal()" class="bg-[#1e3a8a] text-white hover:bg-blue-800 px-5 py-2.5 rounded-lg text-sm font-bold flex items-center transition shadow-sm">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                Add New Employee
+            </button>
+        </header>
+
+        <!-- Employee Table -->
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden mb-10">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[1000px]">
+                    <thead>
+                        <tr class="bg-white border-b border-gray-200 text-xs font-bold text-gray-900">
+                            <th class="py-4 px-6 w-1/4">Employee</th>
+                            <th class="py-4 px-6">Email</th>
+                            <th class="py-4 px-6 text-center">Department</th>
+                            <th class="py-4 px-6 text-center">Skill Level</th>
+                            <th class="py-4 px-6">Assigned Course(s)</th>
+                            <th class="py-4 px-6 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hr-employee-tbody" class="text-sm text-gray-700">
+                        <tr>
+                            <td colspan="6" class="text-center py-8 text-gray-500">Loading employees...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let allCourses = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchHREmployees();
+            fetchAllCourses();
+        });
+
+        async function fetchAllCourses() {
+            try {
+                const response = await fetch('backend/api/admin/courses.php');
+                const result = await response.json();
+                if (result.status === 'success') {
+                    allCourses = result.data.filter(c => c.status === 'published');
+                    populateCourseDropdown();
+                }
+            } catch(e) { console.error('Error fetching courses', e); }
+        }
+
+        function populateCourseDropdown() {
+            const select = document.getElementById('assignCourseSelect');
+            if(!select) return;
+            select.innerHTML = '<option value="">Select a course...</option>';
+            allCourses.forEach(c => {
+                select.innerHTML += `<option value="${c.id}">${c.title}</option>`;
+            });
+        }
+
+        async function fetchHREmployees() {
+            try {
+                const response = await fetch('backend/api/hr/employees.php');
+                const result = await response.json();
+                if (result.status === 'success') {
+                    populateHREmployeesTable(result.data);
+                }
+            } catch (error) {
+                console.error('Error fetching employees:', error);
+            }
+        }
+
+        function populateHREmployeesTable(employees) {
+            const tbody = document.getElementById('hr-employee-tbody');
+            if(!tbody) return;
+            
+            tbody.innerHTML = '';
+            if(employees.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-gray-500">No employees found.</td></tr>`;
+                return;
+            }
+
+            employees.forEach(emp => {
+                const initials = emp.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0,2);
+                const assignedText = emp.assigned_courses ? emp.assigned_courses : '<span class="text-gray-400 italic">Not assigned</span>';
+
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-gray-100 last:border-0 hover:bg-gray-50 transition';
+                tr.innerHTML = `
+                    <td class="py-4 px-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-full border border-gray-200 bg-blue-100 text-blue-600 font-bold flex items-center justify-center">${initials}</div>
+                            <span class="font-bold text-gray-900">${emp.name}</span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-6 text-gray-500">${emp.email}</td>
+                    <td class="py-4 px-6 text-center">
+                        <span class="border border-purple-200 text-purple-700 bg-purple-50 px-3 py-1 rounded-full text-xs font-bold inline-block shadow-sm">${emp.department || 'Not Assigned'}</span>
+                    </td>
+                    <td class="py-4 px-6 text-center">
+                        <span class="border border-blue-300 text-blue-700 bg-blue-50 px-3 py-1 rounded-full text-xs font-bold inline-block shadow-sm">Intermediate</span>
+                    </td>
+                    <td class="py-4 px-6 text-gray-700 font-medium">${assignedText}</td>
+                    <td class="py-4 px-6 text-right">
+                        <button onclick="openAssignCourseModal(${emp.id}, '${emp.name}')" class="border border-blue-600 text-blue-700 hover:bg-blue-50 px-4 py-1.5 rounded-lg text-sm font-semibold transition shadow-sm whitespace-nowrap">
+                            Assign Course
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Add Employee Logic
+        function openAddEmployeeModal() {
+            document.getElementById('addEmpModal').classList.remove('hidden');
+        }
+        function closeAddEmployeeModal() {
+            document.getElementById('addEmpModal').classList.add('hidden');
+            document.getElementById('addEmpMessage').classList.add('hidden');
+        }
+
+        document.getElementById('addEmpForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('addName').value;
+            const email = document.getElementById('addEmail').value;
+            const department = document.getElementById('addDept').value;
+            const password = document.getElementById('addPassword').value;
+            
+            const msgDiv = document.getElementById('addEmpMessage');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Adding...';
+            msgDiv.classList.add('hidden');
+
+            try {
+                const response = await fetch('backend/api/admin/users.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, role: 'employee', department, password })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    msgDiv.textContent = 'Employee added successfully!';
+                    msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-green-100 text-green-700 block";
+                    e.target.reset();
+                    fetchHREmployees();
+                    setTimeout(closeAddEmployeeModal, 1500);
+                } else {
+                    msgDiv.textContent = data.message;
+                    msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-red-100 text-red-700 block";
+                }
+            } catch (error) {
+                msgDiv.textContent = 'Connection error.';
+                msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-red-100 text-red-700 block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Add Employee';
+            }
+        });
+    </script>
+
+    <!-- Add Employee Modal -->
+    <div id="addEmpModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-8 relative">
+            <button onclick="closeAddEmployeeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Add New Employee</h2>
+            <div id="addEmpMessage" class="hidden p-3 rounded mb-4 text-sm font-medium"></div>
+            <form id="addEmpForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Full Name</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" id="addName" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Email Address</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="email" id="addEmail" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Department</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" id="addDept" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Initial Password</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="password" id="addPassword" required>
+                </div>
+                <button type="submit" class="w-full bg-[#1e3a8a] text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-800 transition">Add Employee</button>
+            </form>
+        </div>
+    </div>
+    <!-- Assign Course Modal -->
+    <div id="assignCourseModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-8 relative">
+            <button onclick="closeAssignCourseModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Assign Course</h2>
+            <p class="text-gray-500 mb-6 text-sm" id="assignCourseSubtitle">Assign a course to Employee</p>
+            <div id="assignCourseMessage" class="hidden p-3 rounded mb-4 text-sm font-medium"></div>
+            <form id="assignCourseForm">
+                <input type="hidden" id="assignEmpId">
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Select Course</label>
+                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" id="assignCourseSelect" required>
+                        <option value="">Loading courses...</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-[#1e3a8a] text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-800 transition">Assign Course</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openAssignCourseModal(empId, empName) {
+            document.getElementById('assignEmpId').value = empId;
+            document.getElementById('assignCourseSubtitle').textContent = `Assign a course to ${empName}`;
+            document.getElementById('assignCourseModal').classList.remove('hidden');
+        }
+
+        function closeAssignCourseModal() {
+            document.getElementById('assignCourseModal').classList.add('hidden');
+            document.getElementById('assignCourseMessage').classList.add('hidden');
+        }
+
+        document.getElementById('assignCourseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const employee_id = document.getElementById('assignEmpId').value;
+            const course_id = document.getElementById('assignCourseSelect').value;
+            
+            const msgDiv = document.getElementById('assignCourseMessage');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Assigning...';
+            msgDiv.classList.add('hidden');
+
+            try {
+                const response = await fetch('backend/api/hr/assign_course.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ employee_id, course_id })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    msgDiv.textContent = 'Course assigned successfully!';
+                    msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-green-100 text-green-700 block";
+                    fetchHREmployees();
+                    setTimeout(closeAssignCourseModal, 1500);
+                } else {
+                    msgDiv.textContent = data.message;
+                    msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-red-100 text-red-700 block";
+                }
+            } catch (error) {
+                msgDiv.textContent = 'Connection error.';
+                msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-red-100 text-red-700 block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Assign Course';
+            }
+        });
+    </script>
+</body>
+</html>

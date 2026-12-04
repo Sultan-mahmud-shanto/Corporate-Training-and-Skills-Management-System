@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard - SkillElevate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between flex-shrink-0 z-10">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg text-gray-900 block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-gray-500 block">HR Portal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="hr-dashboard.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="hr-employees.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span>My Employees</span>
+                </a>
+                <a href="hr-analytics.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <span>Analytics</span>
+                </a>
+                <a href="hr-messages.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Messages</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-gray-100">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-gray-600 bg-white border border-gray-200 hover:bg-gray-50 px-4 py-2.5 rounded-lg font-medium transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-10 bg-gray-50">
+        
+        <!-- Header -->
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">HR Management Dashboard</h1>
+            <p class="text-gray-500">Overview of workforce skills, training progress, and talent gaps</p>
+        </header>
+
+        <!-- Summary Cards Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Total Employees -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex items-center justify-between hover:shadow-md transition">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 mb-1">Total Employees</p>
+                    <p class="text-4xl font-bold text-gray-900" id="total-employees-count">...</p>
+                </div>
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+            </div>
+            
+            <!-- Overall Skill Match -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex items-center justify-between hover:shadow-md transition">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 mb-1">Overall Skill Match</p>
+                    <p class="text-4xl font-bold text-gray-900">78%</p>
+                </div>
+                <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+            </div>
+
+            <!-- Active Trainings -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex items-center justify-between hover:shadow-md transition">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 mb-1">Active Trainings</p>
+                    <p class="text-4xl font-bold text-gray-900">124</p>
+                </div>
+                <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                </div>
+            </div>
+
+            <!-- Avg. Completion -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex items-center justify-between hover:shadow-md transition">
+                <div>
+                    <p class="text-sm font-medium text-gray-500 mb-1">Avg. Completion</p>
+                    <p class="text-4xl font-bold text-gray-900">85%</p>
+                </div>
+                <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Department Overview & Training Compliance -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            
+            <!-- Department Overview -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-200 shadow-sm p-7 hover:shadow-md transition">
+                <h2 class="text-xl font-bold text-gray-900 mb-6">Department Overview</h2>
+                <div class="space-y-6">
+                    <!-- Engineering -->
+                    <div>
+                        <div class="flex justify-between items-end mb-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-sm">Engineering</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">120 employees</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-medium text-gray-500">Avg. Skill Match:</span>
+                                <span class="text-sm font-bold text-blue-600 ml-1">85%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <!-- Sales -->
+                    <div>
+                        <div class="flex justify-between items-end mb-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-sm">Sales</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">85 employees</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-medium text-gray-500">Avg. Skill Match:</span>
+                                <span class="text-sm font-bold text-blue-600 ml-1">82%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 82%"></div>
+                        </div>
+                    </div>
+                    <!-- Marketing -->
+                    <div>
+                        <div class="flex justify-between items-end mb-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-sm">Marketing</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">45 employees</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-medium text-gray-500">Avg. Skill Match:</span>
+                                <span class="text-sm font-bold text-blue-600 ml-1">76%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 76%"></div>
+                        </div>
+                    </div>
+                    <!-- HR & Admin -->
+                    <div>
+                        <div class="flex justify-between items-end mb-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800 text-sm">HR & Admin</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">30 employees</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-medium text-gray-500">Avg. Skill Match:</span>
+                                <span class="text-sm font-bold text-blue-600 ml-1">90%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Compliance Chart -->
+            <div class="lg:col-span-1 bg-white rounded-2xl border border-gray-200 shadow-sm p-7 flex flex-col hover:shadow-md transition">
+                <h2 class="text-xl font-bold text-gray-900 mb-6 w-full text-left">Training Compliance</h2>
+                <div class="flex-1 flex flex-col items-center justify-center">
+                    <div class="relative w-40 h-40 flex items-center justify-center mb-6">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-gray-100" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="text-green-500" stroke-dasharray="92, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="absolute flex flex-col items-center justify-center">
+                            <span class="text-4xl font-extrabold text-gray-900">92%</span>
+                        </div>
+                    </div>
+                    <div class="text-center w-full bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <p class="font-bold text-green-600 text-lg mb-1 flex items-center justify-center">
+                            <span class="w-2.5 h-2.5 bg-green-500 rounded-full mr-2"></span> Compliant
+                        </p>
+                        <p class="text-sm font-semibold text-gray-500 flex items-center justify-center">
+                            <span class="w-2 h-2 bg-gray-200 rounded-full mr-2"></span> 8% Non-Compliant
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Recent Evaluations & Quick Actions -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            
+            <!-- Recent Skill Evaluations Table -->
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-200 shadow-sm pt-6 overflow-hidden hover:shadow-md transition">
+                <div class="px-6 mb-5">
+                    <h2 class="text-xl font-bold text-gray-900">Recent Skill Evaluations</h2>
+                </div>
+                <div class="overflow-x-auto px-6 pb-6">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-xs font-bold tracking-wide text-gray-500 border-b border-gray-200 uppercase">
+                                <th class="pb-3 px-2">Employee</th>
+                                <th class="pb-3 px-2">Department</th>
+                                <th class="pb-3 px-2">Role</th>
+                                <th class="pb-3 px-2">Score</th>
+                                <th class="pb-3 px-2">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                                <td class="py-4 px-2 font-bold text-gray-900">Sarah Johnson</td>
+                                <td class="py-4 px-2 text-gray-600 font-medium">Marketing</td>
+                                <td class="py-4 px-2 text-gray-600 font-medium">Senior Manager</td>
+                                <td class="py-4 px-2 font-bold text-gray-900">92%</td>
+                                <td class="py-4 px-2">
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-lg text-xs font-bold inline-block shadow-sm">Exceeds</span>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                                <td class="py-4 px-2 font-bold text-gray-900">Michael Chen</td>
+                                <td class="py-4 px-2 text-gray-600 font-medium">Engineering</td>
+                                <td class="py-4 px-2 text-gray-600 font-medium">Team Lead</td>
+                                <td class="py-4 px-2 font-bold text-gray-900">85%</td>
+                                <td class="py-4 px-2">
+                                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-xs font-bold inline-block shadow-sm">Meets</span>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                                <td class="py-4 px-2 font-bold text-gray-900">Emily Rodriguez</td>
+                                <td class="py-4 px-2 text-gray-600 font-medium">Sales</td>
+                                <td class="py-4 px-2 text-gray-600 font-medium">Account Executive</td>
+                                <td class="py-4 px-2 font-bold text-gray-900">78%</td>
+                                <td class="py-4 px-2">
+                                    <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-lg text-xs font-bold inline-block shadow-sm">Needs Training</span>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                                <td class="py-4 px-2 font-bold text-gray-900">David Kim</td>
+                                <td class="py-4 px-2 text-gray-600 font-medium">Engineering</td>
+                                <td class="py-4 px-2 text-gray-600 font-medium">Frontend Developer</td>
+                                <td class="py-4 px-2 font-bold text-gray-900">95%</td>
+                                <td class="py-4 px-2">
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-lg text-xs font-bold inline-block shadow-sm">Exceeds</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="lg:col-span-1 bg-white rounded-2xl border border-gray-200 shadow-sm p-7 hover:shadow-md transition">
+                <h2 class="text-xl font-bold text-gray-900 mb-5">Quick Actions</h2>
+                <div class="space-y-3">
+                    <button class="w-full bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 hover:border-blue-300 py-3.5 px-4 rounded-xl text-sm font-semibold flex items-center transition shadow-sm">
+                        <svg class="w-5 h-5 mr-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                        Add New Employee
+                    </button>
+                    <button class="w-full bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 hover:border-blue-300 py-3.5 px-4 rounded-xl text-sm font-semibold flex items-center transition shadow-sm">
+                        <svg class="w-5 h-5 mr-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Assign Training
+                    </button>
+                    <button class="w-full bg-white border border-gray-200 text-gray-800 hover:bg-gray-50 hover:border-blue-300 py-3.5 px-4 rounded-xl text-sm font-semibold flex items-center transition shadow-sm">
+                        <svg class="w-5 h-5 mr-3 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Generate Report
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Employee Directory / Skill Gap Analysis -->
+        <div class="mb-10">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Skill Gap Analysis</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Directory Sidebar -->
+                <div class="lg:col-span-1 bg-white rounded-2xl border border-gray-200 shadow-sm p-6 hover:shadow-md transition">
+                    <h3 class="text-lg font-bold text-gray-900 mb-5">Employee Directory</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Employee 1 -->
+                        <div class="border border-gray-200 rounded-xl p-4 hover:border-blue-500 hover:shadow-sm transition cursor-pointer bg-white">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-sm mb-0.5">Sarah Johnson</h4>
+                                    <p class="text-[11px] font-medium text-gray-500">Senior Manager</p>
+                                    <p class="text-[11px] font-medium text-gray-500 mt-0.5">Marketing</p>
+                                </div>
+                                <span class="border border-orange-400 text-orange-600 text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50/50">72%</span>
+                            </div>
+                            <div class="flex items-center text-[11px] text-orange-600 font-bold bg-orange-50 px-2.5 py-1.5 rounded-lg w-fit">
+                                <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 
+                                2 skill gaps
+                            </div>
+                        </div>
+
+                        <!-- Employee 2 -->
+                        <div class="border border-gray-200 rounded-xl p-4 hover:border-blue-500 hover:shadow-sm transition cursor-pointer bg-white">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-sm mb-0.5">Michael Chen</h4>
+                                    <p class="text-[11px] font-medium text-gray-500">Team Lead</p>
+                                    <p class="text-[11px] font-medium text-gray-500 mt-0.5">Engineering</p>
+                                </div>
+                                <span class="border border-orange-400 text-orange-600 text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-50/50">65%</span>
+                            </div>
+                            <div class="flex items-center text-[11px] text-orange-600 font-bold bg-orange-50 px-2.5 py-1.5 rounded-lg w-fit">
+                                <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 
+                                2 skill gaps
+                            </div>
+                        </div>
+
+                        <!-- Employee 3 -->
+                        <div class="border border-gray-200 rounded-xl p-4 hover:border-blue-500 hover:shadow-sm transition cursor-pointer bg-white">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-sm mb-0.5">Emily Rodriguez</h4>
+                                    <p class="text-[11px] font-medium text-gray-500">Account Executive</p>
+                                    <p class="text-[11px] font-medium text-gray-500 mt-0.5">Sales</p>
+                                </div>
+                                <span class="border border-green-400 text-green-600 text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-50/50">80%</span>
+                            </div>
+                            <div class="flex items-center text-[11px] text-orange-600 font-bold bg-orange-50 px-2.5 py-1.5 rounded-lg w-fit">
+                                <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 
+                                2 skill gaps
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State Details -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-200 shadow-sm p-10 flex flex-col items-center justify-center min-h-[400px]">
+                    <div class="bg-gray-50 p-6 rounded-full mb-6 border border-gray-100">
+                        <svg class="w-16 h-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-3">No Employee Selected</h2>
+                    <p class="text-sm font-medium text-gray-500 text-center max-w-sm">Select an employee from the directory on the left to view their detailed skill gap analysis and training recommendations.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('backend/api/admin/users.php');
+                const result = await response.json();
+                if (result.status === 'success') {
+                    const employees = result.data.filter(u => u.role === 'employee');
+                    document.getElementById('total-employees-count').innerText = employees.length;
+                }
+            } catch (error) {
+                console.error('Error fetching dashboard data:', error);
+            }
+        });
+    </script>
+</body>
+</html>

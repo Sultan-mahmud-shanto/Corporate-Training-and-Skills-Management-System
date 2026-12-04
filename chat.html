@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - SkillElevate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    </style>
+</head>
+<body class="bg-white flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between flex-shrink-0 z-10">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg text-gray-900 block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-gray-500 block">Employee Portal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="employee-portal.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="my-courses.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    <span>My Courses</span>
+                </a>
+                <a href="achievements.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    <span>Achievements</span>
+                </a>
+                <a href="chat.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                    <span>Chat</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-gray-100">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-gray-600 bg-white border border-gray-200 hover:bg-gray-50 px-4 py-2.5 rounded-lg font-medium transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Messages List (Middle Column) -->
+    <div class="w-80 flex flex-col border-r border-gray-200 bg-white flex-shrink-0 z-10">
+        <div class="p-6 pb-4">
+            <h2 class="text-xl font-bold text-gray-900 mb-5">Messages</h2>
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                    <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <input type="text" class="block w-full pl-10 pr-4 py-2.5 border border-gray-100 rounded-xl leading-5 bg-gray-50 text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition" placeholder="Search conversations...">
+            </div>
+        </div>
+
+        <div id="contacts-list" class="flex-1 overflow-y-auto p-4 space-y-1">
+            <!-- Contacts dynamically loaded here -->
+        </div>
+    </div>
+
+    <!-- Active Chat Window (Right Column) -->
+    <main class="flex-1 flex flex-col bg-white relative z-0">
+        <!-- Chat Header -->
+        <header id="chat-header" class="h-20 border-b border-gray-200 px-8 flex items-center justify-between flex-shrink-0 bg-white">
+            <div class="text-gray-500 text-sm">Select a contact to start chatting</div>
+        </header>
+
+        <!-- Messages Area -->
+        <div id="messages-list" class="flex-1 overflow-y-auto p-8 flex flex-col">
+            <!-- Messages dynamically loaded here -->
+        </div>
+
+        <!-- Chat Input -->
+        <div class="p-5 bg-white border-t border-gray-100 flex-shrink-0">
+            <div class="flex items-center space-x-3 max-w-5xl mx-auto">
+                <button class="p-2.5 text-gray-400 hover:text-gray-600 transition rounded-full hover:bg-gray-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
+                </button>
+                <div class="flex-1 bg-gray-50 border border-gray-200 rounded-full px-5 py-3 flex items-center focus-within:ring-2 focus-within:ring-blue-100 focus-within:border-blue-400 transition">
+                    <input type="text" id="msg-input" placeholder="Type a message..." class="bg-transparent w-full focus:outline-none text-sm text-gray-800 placeholder-gray-400">
+                    <button class="text-gray-400 hover:text-gray-600 transition ml-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </button>
+                </div>
+                <button id="send-btn" class="p-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition shadow-sm ml-1 flex-shrink-0">
+                    <svg class="w-5 h-5 transform rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+<script>
+let currentUserId = null;
+let currentContactId = null;
+let currentContactName = '';
+let currentContactRole = '';
+let currentContactInitials = '';
+let pollingInterval = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+    fetchContacts();
+    
+    document.getElementById('send-btn').addEventListener('click', sendMessage);
+    document.getElementById('msg-input').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+});
+
+async function fetchContacts() {
+    try {
+        const res = await fetch('backend/api/chat/contacts.php');
+        const data = await res.json();
+        
+        if (data.status === 'error' && data.message === 'Unauthorized') {
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        const contactsList = document.getElementById('contacts-list');
+        contactsList.innerHTML = '';
+        
+        if (data.data.length === 0) {
+            contactsList.innerHTML = '<p class="text-gray-500 text-sm text-center mt-4">No contacts found.</p>';
+            return;
+        }
+
+        data.data.forEach(contact => {
+            const initials = contact.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            const latestMsg = contact.latest_message ? contact.latest_message : 'No messages yet';
+            const isActive = currentContactId === contact.id ? 'bg-blue-50 border-blue-500' : 'border-transparent hover:bg-gray-50';
+            
+            const div = document.createElement('div');
+            div.className = `p-3 border-2 ${isActive} rounded-xl flex items-start space-x-3.5 cursor-pointer transition mb-1`;
+            div.onclick = () => selectContact(contact.id, contact.name, contact.role, initials);
+            
+            div.innerHTML = `
+                <div class="relative flex-shrink-0 mt-0.5">
+                    <div class="w-11 h-11 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-500 font-medium text-sm">
+                        ${initials}
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-baseline mb-0.5">
+                        <p class="text-sm font-semibold text-gray-900 truncate">${contact.name}</p>
+                    </div>
+                    <p class="text-[11px] font-medium text-gray-500 mb-1 capitalize">${contact.role}</p>
+                    <p class="text-xs text-gray-600 truncate">${latestMsg}</p>
+                </div>
+            `;
+            contactsList.appendChild(div);
+        });
+    } catch (error) {
+        console.error("Error fetching contacts:", error);
+    }
+}
+
+function selectContact(id, name, role, initials) {
+    currentContactId = id;
+    currentContactName = name;
+    currentContactRole = role;
+    currentContactInitials = initials;
+    
+    // Update header
+    const header = document.getElementById('chat-header');
+    header.innerHTML = `
+        <div class="flex items-center space-x-4">
+            <div class="relative">
+                <div class="w-12 h-12 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-500 font-semibold shadow-sm">
+                    ${initials}
+                </div>
+            </div>
+            <div>
+                <h2 class="text-lg font-bold text-gray-900 leading-tight mb-0.5">${name}</h2>
+                <p class="text-xs text-gray-500 font-medium capitalize">${role}</p>
+            </div>
+        </div>
+    `;
+    
+    fetchContacts(); // Re-render to highlight active
+    fetchMessages();
+    
+    if (pollingInterval) clearInterval(pollingInterval);
+    pollingInterval = setInterval(fetchMessages, 3000); // Poll every 3 seconds
+}
+
+async function fetchMessages() {
+    if (!currentContactId) return;
+    
+    try {
+        const res = await fetch(`backend/api/chat/messages.php?contact_id=${currentContactId}`);
+        const data = await res.json();
+        
+        if (data.status === 'success') {
+            currentUserId = data.current_user_id;
+            const messagesList = document.getElementById('messages-list');
+            
+            // Check if we need to auto-scroll
+            const isAtBottom = messagesList.scrollHeight - messagesList.scrollTop <= messagesList.clientHeight + 100;
+            
+            messagesList.innerHTML = '';
+            
+            if (data.data.length === 0) {
+                messagesList.innerHTML = '<div class="text-center text-gray-500 text-sm mt-10 w-full">Start the conversation!</div>';
+            } else {
+                data.data.forEach(msg => {
+                    const isMine = msg.sender_id == currentUserId;
+                    const time = new Date(msg.sent_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                    
+                    const div = document.createElement('div');
+                    div.className = `flex flex-col w-full ${isMine ? 'items-end' : 'items-start'} mb-6`;
+                    
+                    if (isMine) {
+                        div.innerHTML = `
+                            <div class="bg-blue-600 text-white px-5 py-3.5 rounded-2xl rounded-tr-sm shadow-sm max-w-[80%] text-sm leading-relaxed">
+                                ${escapeHtml(msg.message_body)}
+                            </div>
+                            <span class="text-[11px] font-medium text-gray-400 mt-2 mr-1">${time}</span>
+                        `;
+                    } else {
+                        div.innerHTML = `
+                            <div class="bg-white border border-gray-100 text-gray-800 px-5 py-3.5 rounded-2xl rounded-tl-sm shadow-sm max-w-[80%] text-sm leading-relaxed">
+                                ${escapeHtml(msg.message_body)}
+                            </div>
+                            <span class="text-[11px] font-medium text-gray-400 mt-2 ml-1">${time}</span>
+                        `;
+                    }
+                    messagesList.appendChild(div);
+                });
+            }
+            
+            // Auto scroll to bottom
+            messagesList.scrollTop = messagesList.scrollHeight;
+        }
+    } catch (error) {
+        console.error("Error fetching messages:", error);
+    }
+}
+
+async function sendMessage() {
+    const input = document.getElementById('msg-input');
+    const msg = input.value.trim();
+    
+    if (!msg || !currentContactId) return;
+    
+    input.value = ''; // clear input early
+    
+    try {
+        const res = await fetch('backend/api/chat/messages.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                receiver_id: currentContactId,
+                message_body: msg
+            })
+        });
+        
+        const data = await res.json();
+        if (data.status === 'success') {
+            fetchMessages();
+            fetchContacts(); // update latest message snippet
+        }
+    } catch (error) {
+        console.error("Error sending message:", error);
+    }
+}
+
+function escapeHtml(unsafe) {
+    return unsafe
+         .replace(/&/g, "&amp;")
+         .replace(/</g, "&lt;")
+         .replace(/>/g, "&gt;")
+         .replace(/"/g, "&quot;")
+         .replace(/'/g, "&#039;");
+}
+</script>
+</body>
+</html>

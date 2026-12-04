@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Modules - Trainer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between flex-shrink-0 z-10">
+        <div>
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                    <div>
+                        <span class="font-bold text-lg text-gray-900 block leading-tight">SkillElevate</span>
+                        <span class="text-xs text-gray-500 block">Trainer Portal</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="p-4 space-y-2">
+                <a href="trainer-dashboard.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="trainer-students.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span>My Students</span>
+                </a>
+                <a href="trainer-modules.html" class="flex items-center space-x-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium transition shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Modules</span>
+                </a>
+                <a href="trainer-messages.html" class="flex items-center space-x-3 text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-4 py-3 rounded-lg font-medium transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                    <span>Messages</span>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-gray-100">
+            <a href="index.html" class="flex items-center justify-center space-x-2 text-gray-600 bg-white border border-gray-200 hover:bg-gray-50 px-4 py-2.5 rounded-lg font-medium transition w-full shadow-sm">
+                <span>Back to Home</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-10 bg-gray-50">
+        <!-- Header -->
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Training Modules</h1>
+            <p class="text-gray-500">Create and manage your course content and learning materials</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <!-- Total Modules -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm flex flex-col justify-between h-32 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <p class="text-sm font-semibold text-gray-500">Total Modules</p>
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <p class="text-4xl font-bold text-gray-900 mt-2">4</p>
+            </div>
+            
+            <!-- Published -->
+            <div class="bg-green-50/50 rounded-2xl border border-green-200 p-6 shadow-sm flex flex-col justify-between h-32 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <p class="text-sm font-semibold text-green-700">Published</p>
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </div>
+                <p class="text-4xl font-bold text-green-600 mt-2">3</p>
+            </div>
+
+            <!-- Total Enrolled -->
+            <div class="bg-blue-50/50 rounded-2xl border border-blue-200 p-6 shadow-sm flex flex-col justify-between h-32 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <p class="text-sm font-semibold text-blue-700">Total Enrolled</p>
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </div>
+                <p class="text-4xl font-bold text-blue-600 mt-2">75</p>
+            </div>
+
+            <!-- Drafts -->
+            <div class="bg-orange-50/50 rounded-2xl border border-orange-200 p-6 shadow-sm flex flex-col justify-between h-32 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <p class="text-sm font-semibold text-orange-700">Drafts</p>
+                    <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                </div>
+                <p class="text-4xl font-bold text-orange-600 mt-2">1</p>
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="bg-blue-700 text-white rounded-2xl p-8 mb-10 flex flex-col md:flex-row items-start md:items-center justify-between shadow-md relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-64 h-64 bg-blue-600 rounded-full opacity-30 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 mb-5 md:mb-0">
+                <h2 class="text-2xl font-bold mb-2">Create New Training Module</h2>
+                <p class="text-blue-100 text-sm">Build engaging learning experiences with videos, documents, and assessments</p>
+            </div>
+            <button onclick="openCreateModuleModal()" class="relative z-10 bg-white text-blue-700 hover:bg-gray-50 font-bold px-6 py-3.5 rounded-xl transition flex items-center justify-center shadow-sm flex-shrink-0 text-sm">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg> 
+                Create Module
+            </button>
+        </div>
+
+        <!-- Your Modules Grid -->
+        <div class="mb-10">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">Your Modules</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="modules-grid">
+                <div class="col-span-full py-10 text-center text-gray-500">Loading your modules...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Module Demo Modal -->
+    <div id="leadership-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300" onclick="closeModuleDemo('leadership-modal')">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="px-6 py-5 border-b border-gray-100 flex justify-between items-center sticky top-0 bg-white z-10">
+                <h3 class="font-bold text-xl text-gray-900">Module Contents: Advanced Leadership Strategies</h3>
+                <button onclick="closeModuleDemo('leadership-modal')" class="text-gray-400 hover:text-gray-600 transition focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="p-6">
+                <!-- Syllabus/Curriculum -->
+                <div class="space-y-4">
+                    <!-- Lesson 1 -->
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-blue-300 transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-gray-800">1. Introduction to Strategic Thinking</h4>
+                            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">Published</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-3">Understand the core principles of strategic leadership and how to align team goals with corporate objectives.</p>
+                        <div class="flex items-center space-x-4 text-xs text-gray-500">
+                            <span class="flex items-center"><svg class="w-4 h-4 mr-1.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Video (15m)</span>
+                            <span class="flex items-center"><svg class="w-4 h-4 mr-1.5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Reading Material</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Lesson 2 -->
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-blue-300 transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-gray-800">2. Emotional Intelligence for Leaders</h4>
+                            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">Published</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-3">Develop skills to manage your own emotions and understand the emotions of your team members.</p>
+                        <div class="flex items-center space-x-4 text-xs text-gray-500">
+                            <span class="flex items-center"><svg class="w-4 h-4 mr-1.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Video (25m)</span>
+                            <span class="flex items-center"><svg class="w-4 h-4 mr-1.5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg> Interactive Quiz</span>
+                        </div>
+                    </div>
+
+                    <!-- Lesson 3 -->
+                    <div class="border border-gray-200 rounded-xl p-4 hover:border-blue-300 transition">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-gray-800">3. Conflict Resolution & Team Dynamics</h4>
+                            <span class="text-xs font-semibold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-md">Draft</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-3">Effective techniques for resolving workplace conflicts and building high-performing teams.</p>
+                        <div class="flex items-center space-x-4 text-xs text-gray-500">
+                            <span class="flex items-center"><svg class="w-4 h-4 mr-1.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> Video (18m)</span>
+                            <span class="flex items-center"><svg class="w-4 h-4 mr-1.5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> Downloadable Worksheet</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 rounded-b-2xl flex justify-end">
+                <button onclick="closeModuleDemo('leadership-modal')" class="bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 px-5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm mr-3">Close</button>
+                <a href="trainer-module-edit.html" class="bg-blue-600 text-white hover:bg-blue-700 px-5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm inline-flex items-center justify-center">Edit Curriculum</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTrainerModules();
+        });
+
+        async function loadTrainerModules() {
+            try {
+                const response = await fetch('backend/api/trainer/courses.php');
+                const result = await response.json();
+                
+                const grid = document.getElementById('modules-grid');
+                if (result.status === 'success') {
+                    grid.innerHTML = '';
+                    
+                    if (result.data.length === 0) {
+                        grid.innerHTML = '<div class="col-span-full py-10 text-center text-gray-500">No modules assigned yet.</div>';
+                        return;
+                    }
+                    
+                    result.data.forEach(course => {
+                        const statusColor = course.status === 'published' ? 'green' : 'orange';
+                        const statusText = course.status === 'published' ? 'Published' : 'Draft';
+                        const bgColors = ['blue', 'purple', 'green', 'orange', 'red'];
+                        // pick a random color or based on id
+                        const color = bgColors[course.id % bgColors.length];
+                        
+                        const card = document.createElement('div');
+                        card.className = 'bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition';
+                        card.innerHTML = `
+                            <div class="h-44 bg-${color}-600 relative flex items-center justify-center border-b border-${color}-700/20">
+                                <span class="absolute top-4 right-4 bg-${statusColor}-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm">${statusText}</span>
+                                <svg class="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <h3 class="font-bold text-gray-900 text-lg mb-2">${course.title}</h3>
+                                <p class="text-xs text-gray-500 mb-5 line-clamp-2 leading-relaxed">${course.description || 'No description provided.'}</p>
+                                
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="text-right">
+                                        <p class="text-[10px] text-gray-400 font-semibold mb-1">Created</p>
+                                        <p class="text-xs text-gray-700 font-medium">${new Date(course.created_at).toLocaleDateString()}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-12 gap-2 mt-auto">
+                                    <a href="trainer-module-edit.html?id=${course.id}" class="col-span-5 bg-blue-600 text-white hover:bg-blue-700 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center shadow-sm">
+                                        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg> Edit
+                                    </a>
+                                    <button onclick="openModuleDemo('leadership-modal')" class="col-span-5 border border-gray-200 text-gray-700 hover:bg-gray-50 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center shadow-sm">
+                                        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg> Preview
+                                    </button>
+                                    <button onclick="deleteModule(${course.id})" class="col-span-2 border border-red-200 text-red-500 hover:bg-red-50 py-2.5 rounded-xl text-xs flex items-center justify-center transition shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                        grid.appendChild(card);
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to load trainer modules');
+            }
+        }
+
+        function openCreateModuleModal() {
+            document.getElementById('createModuleModal').classList.remove('hidden');
+        }
+
+        function closeCreateModuleModal() {
+            document.getElementById('createModuleModal').classList.add('hidden');
+            document.getElementById('createModuleMessage').classList.add('hidden');
+        }
+
+        document.getElementById('createModuleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('newModuleTitle').value;
+            const description = document.getElementById('newModuleDesc').value;
+            const status = document.getElementById('newModuleStatus').value;
+            
+            const msgDiv = document.getElementById('createModuleMessage');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating...';
+            msgDiv.classList.add('hidden');
+
+            try {
+                const response = await fetch('backend/api/trainer/courses.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, description, status })
+                });
+
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    msgDiv.textContent = 'Module created successfully!';
+                    msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-green-100 text-green-700 block";
+                    e.target.reset();
+                    loadTrainerModules();
+                    setTimeout(closeCreateModuleModal, 1500);
+                } else {
+                    msgDiv.textContent = data.message || 'Error creating module';
+                    msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-red-100 text-red-700 block";
+                }
+            } catch (error) {
+                msgDiv.textContent = 'Connection error.';
+                msgDiv.className = "p-3 rounded mb-4 text-sm font-medium bg-red-100 text-red-700 block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Module';
+            }
+        });
+
+        async function deleteModule(id) {
+            if(!confirm("Are you sure you want to delete this module?")) return;
+            try {
+                const response = await fetch('backend/api/trainer/courses.php', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                });
+                const result = await response.json();
+                if(result.status === 'success') {
+                    loadTrainerModules();
+                } else {
+                    alert(result.message || 'Failed to delete module');
+                }
+            } catch(e) {
+                alert('Connection error while deleting');
+            }
+        }
+    </script>
+
+    <!-- Create Module Modal -->
+    <div id="createModuleModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-8 relative">
+            <button onclick="closeCreateModuleModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Create New Module</h2>
+            <div id="createModuleMessage" class="hidden p-3 rounded mb-4 text-sm font-medium"></div>
+            <form id="createModuleForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Module Title</label>
+                    <input class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" id="newModuleTitle" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Description</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" id="newModuleDesc" rows="3"></textarea>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Status</label>
+                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" id="newModuleStatus">
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition">Create Module</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
